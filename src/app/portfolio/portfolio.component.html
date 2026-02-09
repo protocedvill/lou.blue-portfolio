@@ -1,1 +1,28 @@
-<p>portfolio works!</p>
+<div class="portfolio-grid ">
+    <div class="portfolio-card" *ngFor="let item of portfolioItems" (click)="openPopup(item)">
+      <img [src]="item.image" alt="{{ item.title }}">
+      <h3 style="padding-top: 5%;">{{ item.title }}</h3>
+    </div>
+  </div>
+  
+  <!-- Popup Modal -->
+  <div class="modal" *ngIf="selectedItem">
+    <div class="modal-overlay" (click)="closePopup()"></div>
+    <div class="modal-content">
+    <h2 class="center">{{ selectedItem.title }}</h2>
+    <div class="row">
+      
+      <div class="col-md-auto">
+        <img [src]="selectedItem.image" alt="{{ selectedItem.title }}">
+      </div>
+      <div class="col bg-primary-subtle" style="border-radius: 10px; padding: 1em;">
+        <p>{{ selectedItem.description }}</p>
+
+        <div *ngFor="let link of selectedItem.links">
+          <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+        </div>
+      </div>
+    </div>
+    <button (click)="closePopup()">Close</button>
+    </div>
+  </div>
