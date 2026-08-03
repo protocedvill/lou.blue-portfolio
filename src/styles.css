@@ -1,1 +1,148 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Vintage academic design system
+   Tokens + reusable utilities shared by every component. Component-level
+   CSS should stay thin and draw from here rather than re-declaring palette,
+   type, or ornament rules (keeps us under Angular's anyComponentStyle budget).
+   ========================================================================== */
+
+:root {
+  /* Palette — sourced from colors.md, repurposed for a parchment/ink mood */
+  --parchment: #f3e9da;
+  --parchment-card: #eed7c5;
+  --ink: #2b2018;
+  --ink-soft: #5a4d3f;
+  --crimson: #d72638;
+  --chinese-violet: #67597a;
+  --gilt: #a67c3d;
+  --reading-lamp-green: #3c5a45; /* reserved for future dark "reading room" mode */
+  /* --aero: #14bdebff; retired — didn't fit the vintage-academic mood, see colors.md */
+
+  /* Type */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'EB Garamond Variable', Georgia, 'Times New Roman', serif;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.1rem;
+  --step-4: 2.75rem;
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+
+  /* Shape */
+  --radius: 2px;
+  --shadow-soft: 0 2px 10px rgba(43, 32, 24, 0.16), 0 1px 2px rgba(43, 32, 24, 0.12);
+
+  /* Motion */
+  --transition-standard: 180ms ease;
+
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.169  0 0 0 0 0.125  0 0 0 0 0.094  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+/* Dark "reading room" mode — a deliberately dim, lamplit palette, not an inversion */
+:root[data-theme="dark"] {
+  --parchment: #1c1712;
+  --parchment-card: #2a2219;
+  --ink: #ece3d3;
+  --ink-soft: #b3a68c;
+  --crimson: #b3495a;
+  --chinese-violet: #9c8cb0;
+  --gilt: #c9a227;
+  --reading-lamp-green: #6b8f74;
+
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--parchment);
+  background-image: var(--paper-grain);
+  background-repeat: repeat;
+  transition: background-color var(--transition-standard), color var(--transition-standard);
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 900px 500px at 50% -10%, rgba(107, 143, 116, 0.12), transparent 60%),
+    var(--paper-grain);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+a {
+  color: var(--chinese-violet);
+}
+
+a:hover {
+  color: var(--crimson);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gilt);
+  outline-offset: 3px;
+}
+
+/* Short labels only — never body copy, small-caps hurts paragraph legibility */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-variant: small-caps;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.rule--ornamental {
+  border: none;
+  border-top: 1px solid var(--gilt);
+  border-bottom: 1px solid var(--gilt);
+  height: 3px;
+  margin: var(--space-3) auto;
+  width: 60%;
+  opacity: 0.6;
+}
+
+.certificate-frame {
+  background-color: var(--parchment-card);
+  border: 1px solid var(--gilt);
+  outline: 1px solid var(--parchment-card);
+  outline-offset: -6px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-3);
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--crimson);
+  color: var(--parchment);
+  font-family: var(--font-display);
+  box-shadow: var(--shadow-soft);
+}
+
+@media print {
+  app-header,
+  app-nav {
+    display: none;
+  }
+
+  body {
+    background-color: #ffffff;
+    background-image: none;
+    color: #000000;
+  }
+}

@@ -1,0 +1,8 @@
+<button type="button"
+        class="theme-toggle"
+        [attr.aria-pressed]="isDark"
+        aria-label="Toggle reading room (dark) mode"
+        (click)="toggle()">
+    <span aria-hidden="true">{{ isDark ? '☀' : '☾' }}</span>
+    <span class="theme-toggle__label eyebrow">{{ isDark ? 'Daylight' : 'Reading Room' }}</span>
+</button>

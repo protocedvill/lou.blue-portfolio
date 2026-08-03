@@ -5,9 +5,9 @@ import { ResumeComponent } from './resume/resume.component';
 import { PortfolioComponent } from './portfolio/portfolio.component';
 
 export const routes: Routes = [
-    {path: '', component: HomeComponent},
-    {path: 'home', component: HomeComponent},
-    {path: 'portfolio', component: PortfolioComponent},
-    {path: 'resume', component: ResumeComponent},
-    {path: 'contact', component: ContactComponent},
+    {path: '', component: HomeComponent, data: {animation: 'home'}},
+    {path: 'home', component: HomeComponent, data: {animation: 'home'}},
+    {path: 'portfolio', component: PortfolioComponent, data: {animation: 'portfolio'}},
+    {path: 'resume', component: ResumeComponent, data: {animation: 'resume'}},
+    {path: 'contact', component: ContactComponent, data: {animation: 'contact'}},
 ];
