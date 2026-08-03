@@ -1,77 +1,73 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { PortfolioDataService, PortfolioItem } from './portfolio-data.service';
+
+type SortOrder = 'newest' | 'oldest' | 'filed';
 
 @Component({
   selector: 'app-portfolio',
-  imports: [CommonModule, HttpClientModule],
+  imports: [CommonModule],
   templateUrl: './portfolio.component.html',
   styleUrl: './portfolio.component.css'
 })
-export class PortfolioComponent {
-  // start empty; will be populated from XML
-  portfolioItems: Array<any> = [];
-  selectedItem: any = null;
+export class PortfolioComponent implements OnInit {
+  items: PortfolioItem[] = [];
+  visibleItems: PortfolioItem[] = [];
+  expandedIndex: number | null = null;
 
-  constructor(private http: HttpClient) {}
+  sortOrder: SortOrder = 'newest';
+  activeTag: string | null = null;
+  allTags: string[] = [];
+
+  constructor(private portfolioData: PortfolioDataService) {}
 
   ngOnInit(): void {
-    // Only run XML loading in the browser (DOMParser and window are undefined on server)
+    // DOMParser is browser-only; server-rendered/prerendered output ships an empty list.
     if (typeof window !== 'undefined') {
-      this.loadFromXml();
-    }
-  }
-
-  openPopup(item: any) {
-    this.selectedItem = item;
-  }
-
-  closePopup() {
-    this.selectedItem = null;
-  }
-
-  private loadFromXml() {
-    // XML file is placed in src/assets/portfolio-content.xml
-    this.http.get('/portfolio-content.xml', { responseType: 'text' })
-      .subscribe({
-        next: (xmlText) => this.parseXmlToItems(xmlText),
-        error: (err) => {
-          console.error('Failed to load portfolio XML', err);
-        }
+      this.portfolioData.loadItems().subscribe({
+        next: (items) => {
+          this.items = items;
+          this.allTags = Array.from(new Set(items.flatMap((item) => item.tags))).sort();
+          this.recompute();
+        },
+        error: (err) => console.error('Failed to load case files', err),
       });
-  }
-
-  private parseXmlToItems(xmlText: string) {
-    try {
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(xmlText, 'application/xml');
-      const itemNodes = Array.from(xml.getElementsByTagName('item'));
-      this.portfolioItems = itemNodes.map((node) => {
-        const getText = (tagName: string) => {
-          const el = node.getElementsByTagName(tagName)[0];
-          return el && el.textContent ? el.textContent.trim() : '';
-        };
-
-        const links: Array<any> = Array.from(node.getElementsByTagName('link')).map((linkNode) => ({
-          url: getInnerText(linkNode, 'url'),
-          label: getInnerText(linkNode, 'label'),
-        }));
-
-        return {
-          title: getText('title'),
-          description: getText('description'),
-          image: getText('image'),
-          links,
-        };
-      });
-    } catch (e) {
-      console.error('Error parsing portfolio XML', e);
-    }
-
-    function getInnerText(parent: Element, tagName: string) {
-      const el = parent.getElementsByTagName(tagName)[0];
-      return el && el.textContent ? el.textContent.trim() : '';
     }
   }
 
+  toggle(index: number): void {
+    this.expandedIndex = this.expandedIndex === index ? null : index;
+  }
+
+  collapse(index: number): void {
+    if (this.expandedIndex === index) {
+      this.expandedIndex = null;
+    }
+  }
+
+  setSort(order: SortOrder): void {
+    this.sortOrder = order;
+    this.recompute();
+  }
+
+  setTagFilter(tag: string | null): void {
+    this.activeTag = this.activeTag === tag ? null : tag;
+    this.recompute();
+  }
+
+  private recompute(): void {
+    this.expandedIndex = null;
+
+    let next = this.activeTag
+      ? this.items.filter((item) => item.tags.includes(this.activeTag as string))
+      : [...this.items];
+
+    if (this.sortOrder === 'newest') {
+      next = next.slice().sort((a, b) => b.date.localeCompare(a.date));
+    } else if (this.sortOrder === 'oldest') {
+      next = next.slice().sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    this.visibleItems = next;
+  }
 }

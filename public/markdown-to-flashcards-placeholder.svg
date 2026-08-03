@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Placeholder image for markdown_to_flashcards project">
+  <title>markdown_to_flashcards — photo pending</title>
+  <rect width="400" height="300" fill="#eed7c5"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#a67c3d" stroke-width="2" stroke-dasharray="6 5"/>
+  <g stroke="#2b2018" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="120" y="100" width="90" height="65" rx="4" transform="rotate(-6 165 132)"/>
+    <rect x="150" y="120" width="90" height="65" rx="4" fill="#eed7c5" transform="rotate(4 195 152)"/>
+    <line x1="168" y1="140" x2="222" y2="140" transform="rotate(4 195 152)"/>
+    <line x1="168" y1="155" x2="205" y2="155" transform="rotate(4 195 152)"/>
+    <line x1="168" y1="170" x2="215" y2="170" transform="rotate(4 195 152)"/>
+  </g>
+  <text x="200" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#2b2018" font-weight="bold">markdown_to_flashcards</text>
+  <text x="200" y="257" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#5a4d3f" font-style="italic">Case photo pending</text>
+</svg>

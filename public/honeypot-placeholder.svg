@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Placeholder image for honeypot project">
+  <title>honeypot — photo pending</title>
+  <rect width="400" height="300" fill="#eed7c5"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#a67c3d" stroke-width="2" stroke-dasharray="6 5"/>
+  <g stroke="#2b2018" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 100 C230 100 250 122 250 150 C250 178 230 200 200 200 C170 200 150 178 150 150 C150 122 170 100 200 100 Z"/>
+    <path d="M150 150 h100 M162 128 h76 M162 172 h76" stroke-width="2"/>
+    <path d="M200 200 v18 M182 214 l36 8 M218 214 l-36 8" stroke-width="2"/>
+  </g>
+  <text x="200" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#2b2018" font-weight="bold">honeypot</text>
+  <text x="200" y="257" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#5a4d3f" font-style="italic">Case photo pending</text>
+</svg>

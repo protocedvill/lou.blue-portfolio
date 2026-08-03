@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Placeholder image for chef-human project">
+  <title>chef-human — photo pending</title>
+  <rect width="400" height="300" fill="#eed7c5"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#a67c3d" stroke-width="2" stroke-dasharray="6 5"/>
+  <g stroke="#2b2018" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="110" width="120" height="90" rx="4"/>
+    <line x1="140" y1="132" x2="260" y2="132"/>
+    <line x1="155" y1="150" x2="185" y2="150"/>
+    <line x1="155" y1="164" x2="205" y2="164"/>
+    <line x1="155" y1="178" x2="175" y2="178"/>
+    <path d="M158 150 l8 6 l-8 6" fill="none"/>
+  </g>
+  <text x="200" y="230" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#2b2018" font-weight="bold">chef-human</text>
+  <text x="200" y="252" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#5a4d3f" font-style="italic">Case photo pending</text>
+</svg>

@@ -1,28 +1,68 @@
-<div class="portfolio-grid ">
-    <div class="portfolio-card" *ngFor="let item of portfolioItems" (click)="openPopup(item)">
-      <img [src]="item.image" alt="{{ item.title }}">
-      <h3 style="padding-top: 5%;">{{ item.title }}</h3>
-    </div>
-  </div>
-  
-  <!-- Popup Modal -->
-  <div class="modal" *ngIf="selectedItem">
-    <div class="modal-overlay" (click)="closePopup()"></div>
-    <div class="modal-content">
-    <h2 class="center">{{ selectedItem.title }}</h2>
-    <div class="row">
-      
-      <div class="col-md-auto">
-        <img [src]="selectedItem.image" alt="{{ selectedItem.title }}">
-      </div>
-      <div class="col bg-primary-subtle" style="border-radius: 10px; padding: 1em;">
-        <p>{{ selectedItem.description }}</p>
+<div class="container">
+    <h2 class="text-center pt-4">Case Files</h2>
+    <hr class="rule--ornamental">
 
-        <div *ngFor="let link of selectedItem.links">
-          <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+    <div class="case-files__toolbar" *ngIf="items.length">
+        <div class="case-files__sort">
+            <label for="case-sort">Sort by</label>
+            <select id="case-sort" [value]="sortOrder" (change)="setSort($any($event.target).value)">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="filed">Case order</option>
+            </select>
         </div>
-      </div>
+        <div class="case-files__tags" role="group" aria-label="Filter by tag">
+            <button type="button"
+                    class="case-files__tag-btn"
+                    [class.is-active]="activeTag === null"
+                    [attr.aria-pressed]="activeTag === null"
+                    (click)="setTagFilter(null)">All</button>
+            <button type="button"
+                    class="case-files__tag-btn"
+                    *ngFor="let tag of allTags"
+                    [class.is-active]="activeTag === tag"
+                    [attr.aria-pressed]="activeTag === tag"
+                    (click)="setTagFilter(tag)">{{ tag }}</button>
+        </div>
     </div>
-    <button (click)="closePopup()">Close</button>
-    </div>
-  </div>
+
+    <ul class="case-files">
+        <li class="case-file" *ngFor="let item of visibleItems; let i = index" [class.is-open]="expandedIndex === i">
+            <button type="button"
+                    class="case-file__tab"
+                    [id]="'case-file-tab-' + i"
+                    [attr.aria-expanded]="expandedIndex === i"
+                    [attr.aria-controls]="'case-file-panel-' + i"
+                    (click)="toggle(i)"
+                    (keydown.escape)="collapse(i)">
+                <img [src]="item.image" alt="" class="case-file__thumb">
+                <span class="case-file__tab-text">
+                    <span class="case-file__title eyebrow">{{ item.title }}</span>
+                    <span class="case-file__tab-tags" *ngIf="item.tags?.length">
+                        <span class="case-file__tag-badge" *ngFor="let tag of item.tags">{{ tag }}</span>
+                    </span>
+                </span>
+                <span class="case-file__chevron" aria-hidden="true">&#8250;</span>
+            </button>
+            <div class="case-file__panel-wrapper"
+                 [id]="'case-file-panel-' + i"
+                 role="region"
+                 [attr.aria-labelledby]="'case-file-tab-' + i">
+                <div class="case-file__panel-inner">
+                    <p class="case-file__meta">Case File No. {{ i + 1 }} of {{ visibleItems.length }}</p>
+                    <div class="case-file__body">
+                        <img [src]="item.image" [alt]="item.title" class="case-file__image">
+                        <div class="case-file__content">
+                            <p>{{ item.description }}</p>
+                            <ul class="case-file__links" *ngIf="item.links?.length">
+                                <li *ngFor="let link of item.links">
+                                    <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
