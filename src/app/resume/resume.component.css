@@ -1,0 +1,124 @@
+.resume {
+    max-width: 48rem;
+    margin: var(--space-3) auto var(--space-4);
+    text-align: left;
+}
+
+.resume__letterhead {
+    text-align: center;
+    margin-bottom: var(--space-3);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: var(--space-2);
+}
+
+.resume__name {
+    margin: 0;
+    font-size: var(--step-3);
+}
+
+.resume__contact {
+    margin: 0.25rem 0 0;
+    color: var(--ink-soft);
+}
+
+.resume__section {
+    margin-bottom: var(--space-3);
+}
+
+.resume__heading {
+    display: block;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--gilt);
+    padding-bottom: 0.25rem;
+    margin-bottom: var(--space-2);
+}
+
+.resume-entry {
+    margin-bottom: var(--space-2);
+}
+
+.resume-entry__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-weight: 700;
+}
+
+.resume-entry__date {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.resume-entry__org {
+    font-style: italic;
+    margin: 0.15rem 0 0.4rem;
+}
+
+.resume-entry__org-name {
+    font-weight: 700;
+    margin: 0 0 0.1rem;
+}
+
+.resume-entry__bullets {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.resume-entry__plain {
+    list-style: none;
+    margin: 0;
+    padding-left: 1.25rem;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.resume-entry__plain li {
+    margin-bottom: 0.15rem;
+}
+
+.resume__skill {
+    margin: 0 0 0.5rem;
+}
+
+.resume__download {
+    text-align: center;
+    margin-top: var(--space-3);
+}
+
+.resume__download-link {
+    display: inline-block;
+    background: var(--crimson);
+    color: var(--parchment);
+    text-decoration: none;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--transition-standard);
+}
+
+.resume__download-link:hover {
+    background: #b31d2c;
+    color: var(--parchment);
+}
+
+@media print {
+    .resume {
+        border: none;
+        box-shadow: none;
+        background: #ffffff;
+        outline: none;
+    }
+
+    .resume-entry {
+        break-inside: avoid;
+    }
+
+    .resume__download {
+        display: none;
+    }
+}
