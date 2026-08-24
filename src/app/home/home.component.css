@@ -3,7 +3,7 @@
     width: 100%;
     height: auto;
     border: 3px solid var(--ink);
-    outline: 1px solid var(--gilt);
+    outline: 1px solid var(--trim);
     outline-offset: 4px;
     box-shadow: var(--shadow-soft);
 }

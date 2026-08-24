@@ -3,13 +3,13 @@
     margin: var(--space-3) auto 0;
     padding: 0;
     max-width: 40rem;
-    border: 1px solid var(--gilt);
+    border: 1px solid var(--trim);
     background: var(--parchment-card);
     box-shadow: var(--shadow-soft);
 }
 
 .correspondence-item + .correspondence-item {
-    border-top: 1px dashed var(--gilt);
+    border-top: 1px dashed var(--trim);
 }
 
 .correspondence-link {
@@ -33,13 +33,13 @@
     height: 2.75rem;
     flex-shrink: 0;
     border-radius: 50%;
-    border: 1px solid var(--gilt);
+    border: 1px solid var(--trim);
     background: var(--parchment);
     transition: border-color var(--transition-standard);
 }
 
 .correspondence-link:hover .correspondence-medallion {
-    border-color: var(--crimson);
+    border-color: var(--accent);
 }
 
 .correspondence-medallion img {
@@ -55,5 +55,5 @@
 }
 
 .correspondence-link:hover .correspondence-label {
-    color: var(--crimson);
+    color: var(--accent);
 }

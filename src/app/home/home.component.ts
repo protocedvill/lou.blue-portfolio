@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { RevealOnScrollDirective } from '../shared/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [RevealOnScrollDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

@@ -2,18 +2,20 @@
   <title id="crestTitle">LS monogram crest</title>
   <defs>
     <style>
-      .crest-line { fill: none; stroke: #a67c3d; stroke-width: 2; }
-      .crest-fill { fill: #d72638; }
-      .crest-ink { fill: #2b2018; }
+      .crest-shield { fill: #0b2a4a; stroke: #2f5d8a; stroke-width: 2; }
+      .crest-inset { fill: none; stroke: #7ea3c9; stroke-width: 1.5; }
+      .crest-line { fill: none; stroke: #7ea3c9; stroke-width: 2; }
+      .crest-fill { fill: #5b9bd9; }
+      .crest-ink { fill: #f3ecdd; }
     </style>
   </defs>
 
-  <!-- shield outline -->
-  <path class="crest-line" d="M50 6 L88 18 V50 C88 74 72 90 50 96 C28 90 12 74 12 50 V18 Z" />
-  <path class="crest-line" d="M50 14 L80 24 V50 C80 70 67 83 50 88 C33 83 20 70 20 50 V24 Z" opacity="0.6" />
+  <!-- shield, solid -->
+  <path class="crest-shield" d="M50 6 L88 18 V50 C88 74 72 90 50 96 C28 90 12 74 12 50 V18 Z" />
+  <path class="crest-inset" d="M50 14 L80 24 V50 C80 70 67 83 50 88 C33 83 20 70 20 50 V24 Z" opacity="0.6" />
 
   <!-- laurel sprigs -->
-  <g class="crest-line" opacity="0.7">
+  <g class="crest-line" opacity="0.8">
     <path d="M24 60 C18 66 16 74 18 82" />
     <path d="M20 66 L26 68 M19 72 L25 73 M19 78 L24 78" />
     <path d="M76 60 C82 66 84 74 82 82" />

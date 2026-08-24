@@ -1,0 +1,9 @@
+<label class="palette-picker">
+    <span class="palette-picker__label eyebrow">Palette</span>
+    <select class="palette-picker__select"
+            [value]="current"
+            (change)="onChange($any($event.target).value)"
+            aria-label="Choose color palette">
+        <option *ngFor="let p of palettes" [value]="p.value">{{ p.label }}</option>
+    </select>
+</label>

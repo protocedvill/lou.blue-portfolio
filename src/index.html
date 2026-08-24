@@ -6,7 +6,8 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="crest.svg">
+  <link rel="alternate icon" href="favicon.ico">
   <script>
     (function () {
       try {
@@ -15,6 +16,12 @@
           ? stored
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
+
+        var palettes = ['prussian', 'blueprint', 'delft', 'peacock'];
+        var storedPalette = localStorage.getItem('palette');
+        if (palettes.indexOf(storedPalette) !== -1) {
+          document.documentElement.setAttribute('data-palette', storedPalette);
+        }
       } catch (e) {}
     })();
   </script>

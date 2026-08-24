@@ -9,7 +9,7 @@
     align-items: center;
     gap: 0.4rem;
     background: var(--parchment-card);
-    border: 1px solid var(--gilt);
+    border: 1px solid var(--trim);
     border-radius: 999px;
     padding: 0.35rem 0.9rem;
     color: var(--ink);
@@ -19,7 +19,7 @@
 }
 
 .theme-toggle:hover {
-    border-color: var(--crimson);
+    border-color: var(--accent);
 }
 
 .theme-toggle__label {
