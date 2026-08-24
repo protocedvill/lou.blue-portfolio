@@ -38,6 +38,14 @@ app.use(
 );
 
 /**
+ * Serve the static Reversl game at /reversl (static middleware has index:false,
+ * so directory requests need an explicit route to the copied index.html).
+ */
+app.get('/reversl', (req, res) => {
+  res.sendFile(resolve(browserDistFolder, 'reversl', 'index.html'));
+});
+
+/**
  * Handle all other requests by rendering the Angular application.
  */
 app.use('/**', (req, res, next) => {

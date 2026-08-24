@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reversl - Find the words</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Reversl</h1>
+    <p class="tagline">Find the words given the Wordle pattern and the solution word.</p>
+  </header>
+
+  <main>
+    <!-- ============ CREATE VIEW ============ -->
+    <section id="create-view" hidden>
+      <h2>Create a game</h2>
+      <p class="hint">
+        Give a <strong>solution word</strong> and up to five <strong>guess words</strong>. The colour
+        pattern for each guess is computed against the solution, then a share link is generated.
+        Leave rows empty to make a shorter game &mdash; at least one guess is required.
+      </p>
+
+      <form id="create-form" autocomplete="off">
+        <div class="field">
+          <label for="solution">Solution word</label>
+          <input id="solution" class="word-input" maxlength="5" placeholder="5 letters" />
+        </div>
+        <div class="field">
+          <label for="guess-1">Guess 1</label>
+          <input id="guess-1" class="word-input" maxlength="5" placeholder="5 letters" />
+        </div>
+        <div class="field">
+          <label for="guess-2">Guess 2</label>
+          <input id="guess-2" class="word-input" maxlength="5" placeholder="5 letters" />
+        </div>
+        <div class="field">
+          <label for="guess-3">Guess 3</label>
+          <input id="guess-3" class="word-input" maxlength="5" placeholder="5 letters" />
+        </div>
+        <div class="field">
+          <label for="guess-4">Guess 4</label>
+          <input id="guess-4" class="word-input" maxlength="5" placeholder="5 letters" />
+        </div>
+        <div class="field">
+          <label for="guess-5">Guess 5</label>
+          <input id="guess-5" class="word-input" maxlength="5" placeholder="5 letters" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="build-btn">Build grid</button>
+          <button type="button" id="clear-btn" class="ghost">Clear</button>
+        </div>
+      </form>
+
+      <div id="create-output" hidden>
+        <h3>Preview</h3>
+        <div id="preview-grid" class="grid"></div>
+        <div class="share-box">
+          <p class="hint">Copy the link below to share this game.</p>
+          <input id="share-link" readonly />
+          <button type="button" id="copy-btn">Copy link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAY VIEW ============ -->
+    <section id="play-view" hidden>
+      <h2>Solve the grid</h2>
+      <p class="hint">
+        The bottom row shows the solution. Fill each row above with a five-letter word whose
+        colour pattern matches the tiles shown.
+      </p>
+
+      <div id="play-grid" class="grid"></div>
+
+      <p id="status" class="status"></p>
+      <div class="actions">
+        <button type="button" id="check-btn">Check all</button>
+        <button type="button" id="reset-btn" class="ghost">Clear</button>
+      </div>
+
+      <div id="keyboard"></div>
+
+      <div id="win-banner" hidden>
+        <h3>Solved!</h3>
+        <p>Nice work. <button type="button" id="new-game-btn">Create your own</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>A reverse-Wordle clone. Games are shared via a base64 link.</p>
+  </footer>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
