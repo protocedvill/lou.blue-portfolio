@@ -1,9 +1,1 @@
-.framed-photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 3px solid var(--ink);
-    outline: 1px solid var(--trim);
-    outline-offset: 4px;
-    box-shadow: var(--shadow-soft);
-}
+/* Photo framing lives in styles.css as the shared .framed-photo utility. */

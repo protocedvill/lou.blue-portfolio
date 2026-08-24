@@ -1,7 +1,16 @@
-<header class="header">
-    <app-palette-picker></app-palette-picker>
-    <app-theme-toggle></app-theme-toggle>
-    <div class="header__ribbon">
-        <h1 class="header__name">Louison Savarese</h1>
+<header class="masthead">
+    <div class="container masthead__bar">
+        <h1 class="masthead__title">
+            <a class="masthead__ribbon" routerLink="/home">
+                <span class="masthead__name">Louison Savarese</span>
+            </a>
+        </h1>
+
+        <app-nav class="masthead__nav"></app-nav>
+
+        <div class="masthead__settings">
+            <app-palette-picker></app-palette-picker>
+            <app-theme-toggle></app-theme-toggle>
+        </div>
     </div>
 </header>

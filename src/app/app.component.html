@@ -1,5 +1,6 @@
+<a class="skip-link eyebrow" href="#main-content">Skip to content</a>
 <app-header></app-header>
-<app-nav></app-nav>
-<div [@routeAnimations]="getAnimationData(outlet)">
+<main id="main-content" tabindex="-1" [@routeAnimations]="getAnimationData(outlet)">
   <router-outlet #outlet="outlet"></router-outlet>
-</div>
+</main>
+<app-footer></app-footer>

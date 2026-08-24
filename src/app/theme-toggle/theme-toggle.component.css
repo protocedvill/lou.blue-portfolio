@@ -1,37 +1,25 @@
 :host {
-    position: absolute;
-    top: var(--space-2);
-    right: var(--space-2);
+    display: flex;
 }
 
+/* Condensed into the masthead settings cluster: the cluster owns the frame, so
+   the control is a bare glyph and hover tints the cell instead of the border. */
 .theme-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    background: var(--parchment-card);
-    border: 1px solid var(--trim);
-    border-radius: 999px;
-    padding: 0.35rem 0.9rem;
+    justify-content: center;
+    min-width: 2.2rem;
+    background: transparent;
+    border: none;
+    padding: 0.3rem 0.6rem;
     color: var(--ink);
     cursor: pointer;
     font: inherit;
-    transition: background-color var(--transition-standard), border-color var(--transition-standard);
+    line-height: 1;
+    transition: background-color var(--transition-standard), color var(--transition-standard);
 }
 
 .theme-toggle:hover {
-    border-color: var(--accent);
-}
-
-.theme-toggle__label {
-    font-size: 0.75rem;
-}
-
-@media (max-width: 420px) {
-    .theme-toggle__label {
-        display: none;
-    }
-
-    .theme-toggle {
-        padding: 0.35rem 0.6rem;
-    }
+    background: var(--parchment);
+    color: var(--accent);
 }

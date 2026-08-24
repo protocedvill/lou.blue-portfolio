@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PortfolioDataService, PortfolioItem } from './portfolio-data.service';
 
-type SortOrder = 'newest' | 'oldest' | 'filed';
+/** 'best' is the hand-curated order the items appear in portfolio-content.xml. */
+type SortOrder = 'best' | 'newest' | 'oldest';
 
 @Component({
   selector: 'app-portfolio',
@@ -15,24 +16,39 @@ export class PortfolioComponent implements OnInit {
   visibleItems: PortfolioItem[] = [];
   expandedIndex: number | null = null;
 
-  sortOrder: SortOrder = 'newest';
+  loading = true;
+  loadError = false;
+
+  sortOrder: SortOrder = 'best';
   activeTag: string | null = null;
   allTags: string[] = [];
 
   constructor(private portfolioData: PortfolioDataService) {}
 
   ngOnInit(): void {
-    // DOMParser is browser-only; server-rendered/prerendered output ships an empty list.
+    // DOMParser is browser-only; prerendered output keeps the loading skeleton,
+    // which is what the browser shows anyway until the fetch resolves.
     if (typeof window !== 'undefined') {
-      this.portfolioData.loadItems().subscribe({
-        next: (items) => {
-          this.items = items;
-          this.allTags = Array.from(new Set(items.flatMap((item) => item.tags))).sort();
-          this.recompute();
-        },
-        error: (err) => console.error('Failed to load case files', err),
-      });
+      this.load();
     }
+  }
+
+  load(): void {
+    this.loading = true;
+    this.loadError = false;
+    this.portfolioData.loadItems().subscribe({
+      next: (items) => {
+        this.items = items;
+        this.allTags = Array.from(new Set(items.flatMap((item) => item.tags))).sort();
+        this.recompute();
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error('Failed to load case files', err);
+        this.loading = false;
+        this.loadError = true;
+      },
+    });
   }
 
   toggle(index: number): void {

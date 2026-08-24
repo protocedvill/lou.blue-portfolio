@@ -1,9 +1,27 @@
-<label class="palette-picker">
-    <span class="palette-picker__label eyebrow">Palette</span>
-    <select class="palette-picker__select"
-            [value]="current"
-            (change)="onChange($any($event.target).value)"
-            aria-label="Choose color palette">
-        <option *ngFor="let p of palettes" [value]="p.value">{{ p.label }}</option>
-    </select>
-</label>
+<div class="palette-picker">
+    <button type="button"
+            class="palette-picker__trigger"
+            id="palette-menu-button"
+            [attr.aria-expanded]="open"
+            aria-haspopup="true"
+            title="Choose color theme"
+            (click)="toggle()">
+        <span class="eyebrow">Theme</span>
+        <span class="palette-picker__caret" aria-hidden="true">&#9662;</span>
+    </button>
+
+    <ul class="palette-picker__menu" *ngIf="open" aria-labelledby="palette-menu-button">
+        <li *ngFor="let p of palettes">
+            <button type="button"
+                    class="palette-picker__option"
+                    role="menuitemradio"
+                    [class.is-active]="p.value === current"
+                    [attr.aria-checked]="p.value === current"
+                    (click)="select(p.value)">
+                <span class="palette-picker__swatch" [ngClass]="'swatch--' + p.value" aria-hidden="true"></span>
+                <span class="palette-picker__option-label">{{ p.label }}</span>
+                <span class="palette-picker__check" aria-hidden="true" *ngIf="p.value === current">&#10003;</span>
+            </button>
+        </li>
+    </ul>
+</div>

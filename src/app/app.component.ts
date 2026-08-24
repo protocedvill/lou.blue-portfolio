@@ -2,12 +2,12 @@ import { Component, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
-import { NavComponent } from './nav/nav.component';
+import { FooterComponent } from './footer/footer.component';
 import { routeAnimations } from './route-animations';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, NavComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent],
 
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',

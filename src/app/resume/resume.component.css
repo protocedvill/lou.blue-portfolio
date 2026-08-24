@@ -46,6 +46,7 @@
 }
 
 .resume-entry__date {
+    font-variant-numeric: tabular-nums;
     font-style: italic;
     font-weight: 400;
     color: var(--ink-soft);
@@ -94,11 +95,19 @@
     color: var(--parchment);
     text-decoration: none;
     padding: 0.75rem 2rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
+    /* Inset rule gives the CTA the double-ruled edge of a printed ticket,
+       carrying the emphasis a pill shape used to do. */
+    outline: 1px solid color-mix(in srgb, var(--parchment) 55%, var(--accent));
+    outline-offset: -5px;
     font-family: var(--font-display);
     letter-spacing: 0.03em;
     box-shadow: var(--shadow-soft);
-    transition: background-color var(--transition-standard);
+    transition: background-color var(--transition-standard), transform var(--transition-standard);
+}
+
+.resume__download-link:active {
+    transform: translateY(1px);
 }
 
 .resume__download-link:hover {

@@ -1,8 +1,5 @@
-.app-nav {
-    border-top: 1px solid var(--trim);
-    border-bottom: 1px solid var(--trim);
-    padding: var(--space-1) 0;
-    margin-bottom: var(--space-3);
+:host {
+    display: block;
 }
 
 .app-nav__list {
@@ -23,7 +20,7 @@
 .app-nav__item:not(:last-child)::after {
     content: "\2022";
     color: var(--trim);
-    margin: 0 var(--space-2);
+    margin: 0 0.75rem;
 }
 
 .app-nav__link {

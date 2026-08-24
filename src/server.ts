@@ -45,15 +45,40 @@ app.get('/reversl', (req, res) => {
   res.sendFile(resolve(browserDistFolder, 'reversl', 'index.html'));
 });
 
+/** Paths the Angular router recognises; anything else renders the 404 page. */
+const knownRoutes = new Set([
+  '/',
+  '/home',
+  '/portfolio',
+  '/resume',
+  '/contact',
+  '/privacy',
+]);
+
 /**
- * Handle all other requests by rendering the Angular application.
+ * Handle all other requests by rendering the Angular application. Unknown paths
+ * still render (the wildcard route shows the branded 404 page), but they are
+ * sent with a 404 status so crawlers and clients aren't told the page exists.
  */
 app.use('/**', (req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => {
+      if (!response) {
+        next();
+        return;
+      }
+      // writeResponseToNodeResponse takes the status from the Response object,
+      // so the status has to be swapped before handing it over.
+      // req.path is relative to the middleware mount point, so read the full
+      // request URL instead and drop any query string.
+      const pathname = req.originalUrl.split('?')[0].replace(/\/+$/, '') || '/';
+      const isKnown = knownRoutes.has(pathname);
+      const finalResponse = isKnown
+        ? response
+        : new Response(response.body, { status: 404, headers: response.headers });
+      return writeResponseToNodeResponse(finalResponse, res);
+    })
     .catch(next);
 });
 

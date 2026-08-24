@@ -1,14 +1,37 @@
 <div class="container">
-    <h2 class="text-center pt-4">Case Files</h2>
+    <h2 class="text-center pt-2">Portfolio</h2>
     <hr class="rule--ornamental">
+
+    <!-- Skeleton folder tabs while the case file XML loads. Matches the closed-row
+         shape so the page doesn't reflow when the real files arrive. -->
+    <ul class="case-files" *ngIf="loading" aria-hidden="true">
+        <li class="case-file" *ngFor="let n of [1, 2, 3]">
+            <div class="case-file__tab">
+                <span class="case-file__thumb skeleton"></span>
+                <span class="case-file__tab-text">
+                    <span class="skeleton skeleton--line"></span>
+                    <span class="skeleton skeleton--line skeleton--line-short"></span>
+                </span>
+            </div>
+        </li>
+    </ul>
+    <p class="status-line" *ngIf="loading" role="status">Loading projects&hellip;</p>
+
+    <div class="notice" *ngIf="loadError" role="alert">
+        <p class="mb-0">The projects couldn&rsquo;t be loaded.</p>
+        <button type="button" class="notice__action" (click)="load()">Try again</button>
+    </div>
 
     <div class="case-files__toolbar" *ngIf="items.length">
         <div class="case-files__sort">
-            <label for="case-sort">Sort by</label>
-            <select id="case-sort" [value]="sortOrder" (change)="setSort($any($event.target).value)">
+            <select id="case-sort"
+                    aria-label="Sort projects"
+                    title="Sort projects"
+                    [value]="sortOrder"
+                    (change)="setSort($any($event.target).value)">
+                <option value="best">Best</option>
                 <option value="newest">Newest first</option>
                 <option value="oldest">Oldest first</option>
-                <option value="filed">Case order</option>
             </select>
         </div>
         <div class="case-files__tags" role="group" aria-label="Filter by tag">
@@ -24,6 +47,12 @@
                     [attr.aria-pressed]="activeTag === tag"
                     (click)="setTagFilter(tag)">{{ tag }}</button>
         </div>
+    </div>
+
+    <div class="notice" *ngIf="!loading && !loadError && !visibleItems.length">
+        <p class="mb-0" *ngIf="items.length">No project carries the <strong>{{ activeTag }}</strong> tag.</p>
+        <p class="mb-0" *ngIf="!items.length">There are no projects to show at the moment.</p>
+        <button type="button" class="notice__action" *ngIf="items.length" (click)="setTagFilter(null)">Show all projects</button>
     </div>
 
     <ul class="case-files">
@@ -49,9 +78,9 @@
                  role="region"
                  [attr.aria-labelledby]="'case-file-tab-' + i">
                 <div class="case-file__panel-inner">
-                    <p class="case-file__meta">Case File No. {{ i + 1 }} of {{ visibleItems.length }}</p>
+                    <p class="case-file__meta tabular">Case File No. {{ i + 1 }} of {{ visibleItems.length }}</p>
                     <div class="case-file__body">
-                        <img [src]="item.image" [alt]="item.title" class="case-file__image">
+                        <img [src]="item.image" [alt]="item.title" class="case-file__image framed-photo">
                         <div class="case-file__content">
                             <p>{{ item.description }}</p>
                             <ul class="case-file__links" *ngIf="item.links?.length">
