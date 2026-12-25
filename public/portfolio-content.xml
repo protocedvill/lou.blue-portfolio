@@ -71,6 +71,39 @@
     </links>
   </item>
   <item>
+    <title>IUSG legal history – Student Government Archive (2026)</title>
+    <date>2026-12</date>
+    <tags>
+      <tag>Software</tag>
+      <tag>Government</tag>
+    </tags>
+    <description>
+      <p>An unofficial, searchable archive of how the laws of Indiana University Student Government came to say what they say. It holds the Constitution, Bylaws and Standing Rules with every change I could trace, alongside bills, court cases, minutes and budgets. The oldest records are from 1973.</p>
+      <ul>
+        <li><strong>Law as a git history:</strong> each section is its own file, and most acts that changed the law are commits dated to the day of the act, so git can list every act that touched a section.</li>
+        <li><strong>The records:</strong> 744 bills and resolutions, 106 court cases, election complaints and advisory opinions, and budgets back to 1981. Each case shows the rules it cites as they were worded at the time.</li>
+        <li><strong>Stories:</strong> 16 pieces drawn from the records, including a Corvette raffle for voters and a bill to move the Rocky Mountains to Indiana.</li>
+      </ul>
+      <p>Python scripts collect the sources, read the old scans, match each change to the act that made it and build the site. The records have gaps, the largest between 2010 and 2019, and the site says where a change or its wording had to be worked out.</p>
+    </description>
+    <image>/iusg-history.jpg</image>
+    <links>
+      <link>
+        <url>https://iusg.lou.blue/</url>
+        <label>Browse the archive</label>
+        <primary>true</primary>
+      </link>
+      <link>
+        <url>https://iusg.lou.blue/stories/</url>
+        <label>Read the stories</label>
+      </link>
+      <link>
+        <url>https://github.com/protocedvill/IUSG-history</url>
+        <label>Source on GitHub</label>
+      </link>
+    </links>
+  </item>
+  <item>
     <title>IUSG – Recorder of Congress (April 2026 – Present)</title>
     <date>2026-04</date>
     <tags>
@@ -84,6 +117,10 @@
       <link>
         <url>https://iustudentgovernment.indiana.edu/about/index.html</url>
         <label>IU Student Government</label>
+      </link>
+      <link>
+        <url>https://iusg.lou.blue/</url>
+        <label>IUSG legal history</label>
       </link>
     </links>
   </item>
