@@ -15,8 +15,28 @@
       <tag>Software</tag>
       <tag>Cybersecurity</tag>
     </tags>
-    <description>This is a defensive-research honeypot built in FastAPI that impersonates a fake startup's website to detect and fingerprint LLM and agentic web crawlers. It serves canary-tokened counter-prompt-injection payloads back at any model that tries to scrape or act on the page, backed by a SQLite repository layer and a full pytest suite. In testing, it reliably got DeepSeek V4 Flash to execute an obfuscated binary served by the honeypot, confirmed via an HMAC-signed canary beacon. It's actually running live on this site's own server, on port 8000.</description>
-    <image>/honeypot-placeholder.svg</image>
+    <description>
+      <p>A defensive-research honeypot in FastAPI that impersonates a fictional student-marketplace startup to attract scanners, bots, and specifically LLM and agentic crawlers — then fires prompt-injection payloads back at whatever model is reading the response.</p>
+      <p>The decoy surface is deliberately broad: marketing pages, a blog and help center, admin and login screens, a REST-ish API with an OpenAPI spec, WordPress and Spring Boot Actuator lookalikes, a GraphQL endpoint, and a fake debug console. Detection scores each session on independent signals — user-agent fingerprinting, missing browser headers, request timing, path recall, WAF triggers — to decide when and how to serve a payload.</p>
+      <ul>
+        <li><strong>Payload library:</strong> six delivery vectors crossed with five styles, including one that mimics the reading model's own chain-of-thought and one that aims to trip its provider-side safety refusal outright.</li>
+        <li><strong>Canary tokens:</strong> HMAC-signed and session-bound, giving cryptographic proof that an agent acted on injected text rather than merely reading it.</li>
+        <li><strong>Code-execution PoC:</strong> a payload that lures an agent into fetching and running a binary the honeypot compiles server-side, demonstrated against DeepSeek V4. The binary only fingerprints — hostname, running user, first 20 environment variables — and reports solely to the project's own canary infrastructure.</li>
+      </ul>
+      <p>It also has a simulated signature-based WAF, SQLite storage that redacts sensitive headers before persisting, and an operator console on its own port for retuning payload style and timings without a restart. MIT licensed, with CI and a pytest suite across routes, signals, scoring, payloads, storage, and the console. It runs live on this site's own server, on port 8000.</p>
+    </description>
+    <image>/honeypot-decoy.jpg</image>
+    <links>
+      <link>
+        <url>/poc-evidence.html</url>
+        <label>PoC evidence: the DeepSeek V4 Flash run</label>
+        <primary>true</primary>
+      </link>
+      <link>
+        <url>https://github.com/protocedvill/llm-honeypot</url>
+        <label>Source on GitHub</label>
+      </link>
+    </links>
   </item>
   <item>
     <title>Ghana Service-Learning Trip (May 2024)</title>
@@ -25,7 +45,10 @@
       <tag>Community</tag>
       <tag>Education</tag>
     </tags>
-    <description>As part of a transformative international service-learning initiative, I traveled to Ghana to lead hands-on computer science workshops for over 90 K–12 students across urban and rural communities. For students with prior exposure to computing, I introduced Arduino-based projects that emphasized hardware interaction, logic design, and real-world problem solving. For students in rural areas with limited access to technology, I used Scratch to teach foundational programming concepts through visual storytelling and interactive games. This immersive experience deepened my cross-cultural communication skills, reinforced my belief in equitable tech education, and showcased the power of adaptable teaching methods in bridging digital divides.</description>
+    <description>
+      <p>I spent three weeks in Ghana with the Luddy School and the nonprofit Young At Heart, running computer science workshops for over 90 K–12 students in city and rural schools.</p>
+      <p>Students who had used computers before built Arduino projects. In rural schools, where most students had never used a computer, I taught programming basics with Scratch, mostly through small games and stories.</p>
+    </description>
     <image>/ghana-tech-trek.jpg</image>
   </item>
   <item>
@@ -35,7 +58,9 @@
       <tag>Cybersecurity</tag>
       <tag>Community</tag>
     </tags>
-    <description>Since January 2026, I’ve been part of the Serve IT Clinic Security Team, where we help secure and continuously monitor websites built for nonprofit organizations. I support weekly security checks by reviewing backups, activity logs, software updates, plugins, and security certificates to make sure each site stays protected and up to date. I also audit the standard operating procedures of the organizations the clinic serves, and help track issues and communicate findings to clinic administrators. In addition, I contribute to creating training materials, infographics, and presentations that teach nonprofit staff best practices for maintaining their site’s security. We combine hands-on technical work with communication and education to help keep nonprofit websites safe and sustainable.
+    <description>
+      <p>Since January 2026, I’ve been part of the Serve IT Clinic Security Team, where we help secure and continuously monitor websites built for nonprofit organizations.</p>
+      <p>I support weekly security checks by reviewing backups, activity logs, software updates, plugins, and security certificates to make sure each site stays protected and up to date. I also audit the standard operating procedures of the organizations the clinic serves, and help track issues and communicate findings to clinic administrators. I also help make training materials, infographics, and presentations for nonprofit staff on keeping their sites secure.</p>
     </description>
     <image>/security-team.jpg</image>
     <links>
@@ -53,7 +78,7 @@
       <tag>Software</tag>
       <tag>Leadership</tag>
     </tags>
-    <description>After two terms chairing Oversight &amp; Finance, I was elected by Congress to serve as Recorder. I built Claude Code tooling to draft meeting minutes, track attendance, and reconcile and error-check bylaw updates, along with tooling that verifies proposed legislation against IUSG's full constitution and bylaws before it reaches the floor. This role combines the legislative-process knowledge from my time as Chair with hands-on automation work, keeping Congress's official record accurate while cutting down the manual overhead of tracking it by hand.</description>
+    <description>After two terms chairing Oversight &amp; Finance, I was elected by Congress to serve as Recorder. I built Claude Code tooling to draft meeting minutes, track attendance, and reconcile and error-check bylaw updates, along with tooling that verifies proposed legislation against IUSG's full constitution and bylaws before it reaches the floor.</description>
     <image>/IUSG-Symbol-1.png</image>
     <links>
       <link>
@@ -68,7 +93,10 @@
   <tags>
     <tag>Cybersecurity</tag>
   </tags>
-  <description>I competed in the prestigious Cyber Sentinel Challenge, an elite 8-hour cybersecurity competition hosted by the Department of War. Across two consecutive years, I ranked in the top 90th percentile in 2024 out of ~2,600 participants and 92nd percentile in 2025 out of ~2,800 participants, demonstrating consistent excellence in high-pressure, real-time threat analysis. The competition tested advanced skills in digital forensics, malware analysis, reverse engineering, web application security, open-source intelligence (OSINT), and adversarial AI exploitation. My performance reflected not only technical depth but also strategic thinking, resilience, and a commitment to national cyber defense readiness.</description>
+  <description>
+      <p>The Cyber Sentinel Challenge is an 8-hour cybersecurity competition run by the Department of War. I placed in the 90th percentile in 2024 (out of ~2,600 participants) and the 92nd percentile in 2025 (out of ~2,800).</p>
+      <p>Challenges covered digital forensics, malware analysis, reverse engineering, web application security, OSINT, and attacks on AI systems.</p>
+    </description>
   <image>/cyber-sentinel.webp</image>
   <links>
     <link>
@@ -93,7 +121,10 @@
       <tag>Government</tag>
       <tag>Leadership</tag>
     </tags>
-    <description>As Chair of the Oversight and Finance Committee within Indiana University Student Government, I led the fiscal stewardship and legislative review of proposals impacting the student body across two consecutive Congressional sessions — roughly 11 months and 25+ committee meetings with a committee of about 12 members. I co-authored IUSG's FY 2025–26 budget, allocating over $280,000 across student services, programming, and operational initiatives, and reviewed 31+ executive and judicial nominations. Across my two terms I authored 9 measures (bills and resolutions) and co-sponsored 5 others, including co-authoring the Helmke Resolution, which facilitated funding for Writing Tutorial Services and a donation to Hoosiers Outrun Cancer's 5K. I was also elected as one of two representatives for the Luddy School's roughly 4,000 voting members. This experience sharpened my legislative writing, financial modeling, and public speaking abilities while reinforcing my passion for ethical governance and institutional accountability.</description>
+    <description>
+      <p>As Chair of the Oversight and Finance Committee within Indiana University Student Government, I ran the committee that reviews IUSG's budget and the legislation that goes with it, across two consecutive Congressional sessions — roughly 11 months and 25+ committee meetings with a committee of about 12 members.</p>
+      <p>I co-authored IUSG's FY 2025–26 budget, allocating over $280,000 across student services, programming, and operational initiatives, and reviewed 31+ executive and judicial nominations. Across my two terms I authored 9 measures (bills and resolutions) and co-sponsored 5 others, including co-authoring the Helmke Resolution, which facilitated funding for Writing Tutorial Services and a donation to Hoosiers Outrun Cancer's 5K. I was also elected as one of two representatives for the Luddy School's roughly 4,000 voting members.</p>
+    </description>
     <image>/IUSG-Symbol-1.png</image>
     <links>
       <link>
@@ -125,7 +156,10 @@
       <tag>Hackathon</tag>
       <tag>Leadership</tag>
     </tags>
-    <description>As a core organizer of the Luddy Hackathon — themed “Build With AI” and sponsored by ServiceNow, I helped orchestrate one of the largest student-led tech events on campus, with over 500 RSVPs and 200 checked-in attendees. My contributions spanned financial planning, website development, logistics coordination, and day-of operations, where I served as a flexible problem-solver across multiple domains. From securing vendor partnerships to managing real-time troubleshooting, I ensured a seamless experience for participants and sponsors alike. This event showcased my ability to lead under pressure, adapt quickly, and foster innovation through collaborative execution.</description>
+    <description>
+      <p>I was one of the core organizers of the 2025 Luddy Hackathon, themed “Build With AI” and sponsored by ServiceNow. It had over 500 RSVPs and 200 checked-in attendees.</p>
+      <p>I worked on the budget, the website, vendors and logistics, and on the day I fixed whatever needed fixing.</p>
+    </description>
     <image>/Sticker.png</image>
     <links>
       <link>
@@ -145,7 +179,10 @@
       <tag>Education Abroad</tag>
       <tag>Software</tag>
     </tags>
-    <description>As the Education Abroad Intern for the Luddy School’s Office of Student Engagement &amp; Success, I've built websites and application processes for three of Luddy's international programs — the Seoul Semester Exchange, Ghana Tech Trek, and the United Kingdom Human-Computer Interaction research trip — working directly with each program's faculty director. By analyzing application data to find drop-off points and redesigning the workflows, I increased applications by roughly 400%, 15%, and 56% for the three programs respectively. I also represented Luddy at conferences and tabling events, directly advising students on travel logistics, academic planning, and cultural immersion. This role combined technical development with student advocacy, allowing me to bridge systems thinking with human-centered design in a high-impact administrative setting.</description>
+    <description>
+      <p>As the Education Abroad Intern for the Luddy School’s Office of Student Engagement &amp; Success, I've built websites and application processes for three of Luddy's international programs — the Seoul Semester Exchange, Ghana Tech Trek, and the United Kingdom Human-Computer Interaction research trip — working directly with each program's faculty director. By analyzing application data to find drop-off points and redesigning the workflows, I increased applications by roughly 400%, 15%, and 56% for the three programs respectively.</p>
+      <p>I also represented Luddy at conferences and tabling events, answering students' questions about travel, course planning, and living abroad.</p>
+    </description>
     <image>/luddy-intern.png</image>
     <links>
       <link>
@@ -160,7 +197,10 @@
     <tags>
       <tag>Leadership</tag>
     </tags>
-    <description>During my freshman year at Indiana University, I was elected President of the Luddy Living Learning Center, a vibrant residential community of over 200 first-year students passionate about technology and innovation. Leading a diverse executive board, I spearheaded the planning and execution of 16 LLC events, ranging from professional development workshops to social mixers and themed celebrations. My leadership culminated in a year-end carnival that drew over 200 attendees. This role strengthened my strategic planning, team management, and community-building skills, laying the foundation for future leadership in both technical and civic spaces.</description>
+    <description>
+      <p>In my first year at Indiana I was elected President of the Luddy Living Learning Center, a residential community of over 200 first-year students.</p>
+      <p>With the executive board I planned 16 events, from professional workshops to socials and seasonal celebrations. The last was a year-end carnival with over 200 attendees.</p>
+    </description>
     <image>/winter-celebration-llc.png</image>
     <links>
       <link>
@@ -189,9 +229,9 @@
       <tag>Community</tag>
       <tag>Education</tag>
     </tags>
-    <description>As a dedicated intern with the TEACH IT initiative, I played a role in advancing digital literacy and cybersecurity awareness among youth in underserved communities. Collaborating with organizations such as the Boys &amp; Girls Clubs, I designed and delivered interactive lesson plans that introduced students to ethical hacking, digital safety, and foundational cybersecurity principles. My curriculum inspired curiosity and confidence in ~50 students, many of whom had never engaged with technology beyond basic use. This experience honed my ability to translate complex technical concepts into engaging, age-appropriate content while reinforcing my commitment to inclusive tech education. Reflecting back on my semester, I acknowledge the impact that this experience has brought about not only towards the students but also within my own teaching and technological developments. I have been able to learn and adapt myself with varying modes of learning and teaching, and at the same time merge technological with creativity. It has been refreshing to note that my efforts have made these students confident about learning and exploring the cyber world, and it has reinforced my conviction about empowering learning.
-In addition to learning technical skills, I have developed patience, understanding, and leadership qualities, which will impact my academic and professional life. This internship made me more determined to have a career at the intersection of cyber security and education, and I believe I will be able to develop scalable solutions that will enable everyone to have digital literacy. TEACH IT made me aware again that technology is more about people and creating an equal and secure digital world.
-</description>
+    <description>
+      <p>A second semester with TEACH IT, writing and teaching weekly lessons at the Bloomington Boys &amp; Girls Clubs on digital safety, basic cybersecurity, and ethical hacking.</p>
+    </description>
     <image>/b&amp;gc.jpg</image>
     <links>
       <link>
@@ -207,12 +247,38 @@ In addition to learning technical skills, I have developed patience, understandi
       <tag>Community</tag>
       <tag>Education</tag>
     </tags>
-    <description>As a dedicated intern with the TEACH IT initiative, I played a role in advancing digital literacy and cybersecurity awareness among youth in underserved communities. Collaborating with organizations such as the Boys &amp; Girls Clubs, I designed and delivered interactive lesson plans that introduced students to ethical hacking, digital safety, and foundational cybersecurity principles. My curriculum inspired curiosity and confidence in ~50 students, many of whom had never engaged with technology beyond basic use. This experience honed my ability to translate complex technical concepts into engaging, age-appropriate content while reinforcing my commitment to inclusive tech education.</description>
+    <description>
+      <p>Through TEACH IT, part of the Serve IT Clinic, I wrote and taught weekly lessons at the Bloomington Boys &amp; Girls Clubs on digital safety and basic cybersecurity, including some ethical hacking. About 50 students took part, many of whom had never used technology for more than the basics.</p>
+    </description>
     <image>/b&amp;gc.jpg</image>
     <links>
       <link>
         <url>https://serveit.luddy.indiana.edu/internships/teams.html</url>
         <label>ServeIT Internship Program</label>
+      </link>
+    </links>
+  </item>
+  <item>
+    <title>cadennapp.ing – Indianapolis Scavenger Hunt / ARG (2026)</title>
+    <date>2026-01</date>
+    <tags>
+      <tag>Software</tag>
+      <tag>Game</tag>
+    </tags>
+    <description>
+      <p>cadennapp.ing is an Indianapolis-based scavenger hunt / ARG I built and run — a self-hosted web experience where the site itself is part of the game. Players land on a glitching terminal and advance through levels by finding credentials and clues out in the real city, including a phone line at (812) 287-9644. Expected game duration: 24 hours.</p>
+      <p>The browser doubles as scoreboard and submission portal: a live points ledger tracks every credit, deduction, and each year's "primary impact," while a built-in upload endpoint accepts recorded evidence for completed challenges.</p>
+      <ul>
+        <li><strong>Level-gated narrative:</strong> each stage unlocks the next via per-level credentials (lvlX / lvlX) and in-world puzzles, so the game and the site progress together.</li>
+        <li><strong>Real-world challenge list:</strong> buy toothpaste, photograph as many animal species as possible, rate the turkey gravy out of 10, learn a security guard's name — every task recorded and uploaded straight to the site.</li>
+        <li><strong>Annual leaderboard:</strong> editions from 2021 through 2024 (Original, Tunnelton, Chair, and Escape Room) chronicled with their winners and point totals.</li>
+      </ul>
+    </description>
+    <image>/cadennapp.png</image>
+    <links>
+      <link>
+        <url>https://cadennapp.ing</url>
+        <label>Play cadennapp.ing</label>
       </link>
     </links>
   </item>

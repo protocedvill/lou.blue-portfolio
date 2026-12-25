@@ -1,133 +1,177 @@
-.resume {
-    max-width: 48rem;
-    margin: var(--space-3) auto var(--space-4);
-    text-align: left;
+/* A print-style resume: one column, bold titles, dates flush right,
+   full-ink bullets. Built for a ten-second scan. Source Serif 4 (not the
+   site's Garamond) because its larger x-height and sturdier strokes hold up
+   at résumé density. */
+.cv {
+    --cv-width: 58rem;
+    font-family: 'Source Serif 4 Variable', var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    font-weight: 450;
+    font-variant-numeric: lining-nums;
+    line-height: 1.45;
+    padding-bottom: var(--space-4);
 }
 
-.resume__letterhead {
-    text-align: center;
-    margin-bottom: var(--space-3);
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: var(--space-2);
+.cv > * {
+    max-width: var(--cv-width);
 }
 
-.resume__name {
-    margin: 0;
-    font-size: var(--step-3);
-}
-
-.resume__contact {
-    margin: 0.25rem 0 0;
-    color: var(--ink-soft);
-}
-
-.resume__section {
-    margin-bottom: var(--space-3);
-}
-
-.resume__heading {
-    display: block;
-    font-size: 0.85rem;
-    border-bottom: 1px solid var(--trim);
-    padding-bottom: 0.25rem;
-    margin-bottom: var(--space-2);
-}
-
-.resume-entry {
-    margin-bottom: var(--space-2);
-}
-
-.resume-entry__row {
+.cv__header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     gap: var(--space-2);
-    font-weight: 700;
+    padding-block: var(--space-3) 0.6rem;
+    border-bottom: 2px solid var(--rule);
 }
 
-.resume-entry__date {
-    font-variant-numeric: tabular-nums;
-    font-style: italic;
-    font-weight: 400;
+.cv__name {
+    font-size: clamp(2.25rem, 4.5vw, 2.875rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+}
+
+.cv__contact {
+    margin-top: 0.3rem;
     color: var(--ink-soft);
+}
+
+/* Lets the line break between the addresses on narrow screens. */
+.cv__contact a {
+    display: inline-block;
+}
+
+.cv__download {
+    font-weight: 650;
     white-space: nowrap;
 }
 
-.resume-entry__org {
-    font-style: italic;
-    margin: 0.15rem 0 0.4rem;
+.cv-section {
+    display: grid;
+    gap: 1.1rem;
+    padding-top: 1.75rem;
 }
 
-.resume-entry__org-name {
+.cv-section__name {
+    font-size: 1.25rem;
     font-weight: 700;
-    margin: 0 0 0.1rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.08em;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule);
 }
 
-.resume-entry__bullets {
-    margin: 0;
-    padding-left: 1.25rem;
+.cv-entry {
+    display: grid;
+    gap: 0.15rem;
 }
 
-.resume-entry__plain {
-    list-style: none;
-    margin: 0;
-    padding-left: 1.25rem;
+.cv-entry__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+}
+
+.cv-entry__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cv-entry__kind,
+.cv-entry__sub,
+.cv-entry__role {
     font-style: italic;
+    font-weight: 450;
+}
+
+.cv-entry__kind {
     color: var(--ink-soft);
 }
 
-.resume-entry__plain li {
-    margin-bottom: 0.15rem;
+.cv-entry__kind::before {
+    content: ", ";
+    font-style: normal;
 }
 
-.resume__skill {
-    margin: 0 0 0.5rem;
+.cv-entry__sub {
+    color: var(--ink-soft);
 }
 
-.resume__download {
-    text-align: center;
-    margin-top: var(--space-3);
+.cv-entry__date {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
 }
 
-.resume__download-link {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--parchment);
-    text-decoration: none;
-    padding: 0.75rem 2rem;
-    border-radius: var(--radius);
-    /* Inset rule gives the CTA the double-ruled edge of a printed ticket,
-       carrying the emphasis a pill shape used to do. */
-    outline: 1px solid color-mix(in srgb, var(--parchment) 55%, var(--accent));
-    outline-offset: -5px;
-    font-family: var(--font-display);
-    letter-spacing: 0.03em;
-    box-shadow: var(--shadow-soft);
-    transition: background-color var(--transition-standard), transform var(--transition-standard);
+.cv-entry__bullets {
+    margin-top: 0.25rem;
+    padding-left: 1.1rem;
 }
 
-.resume__download-link:active {
-    transform: translateY(1px);
+.cv-entry__bullets li {
+    padding-left: 0.2rem;
 }
 
-.resume__download-link:hover {
-    background: color-mix(in srgb, var(--accent) 82%, black);
-    color: var(--parchment);
+.cv-entry__bullets li + li {
+    margin-top: 0.15rem;
+}
+
+.cv-entry__bullets ::marker {
+    color: var(--ink);
+}
+
+.cv strong,
+.cv-skills dt {
+    font-weight: 650;
+    color: var(--ink);
+}
+
+.cv-skills {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.35rem var(--space-2);
+    margin: 0;
+}
+
+.cv-skills dd {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .cv-entry__date {
+        white-space: normal;
+    }
+
+    .cv-entry__title,
+    .cv-skills dd {
+        overflow-wrap: anywhere;
+    }
+
+    .cv-skills {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .cv-skills dd + dt {
+        margin-top: 0.6rem;
+    }
 }
 
 @media print {
-    .resume {
-        border: none;
-        box-shadow: none;
-        background: #ffffff;
-        outline: none;
-    }
-
-    .resume-entry {
-        break-inside: avoid;
-    }
-
-    .resume__download {
+    .cv__download {
         display: none;
     }
+}
+
+/* A second role inside one entry (e.g. two teams at one employer). */
+.cv-entry__bullets + .cv-entry__head {
+    margin-top: 0.4rem;
 }

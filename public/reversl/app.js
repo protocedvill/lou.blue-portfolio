@@ -58,6 +58,12 @@
     return WORDS.indexOf(word) !== -1;
   }
 
+  /* Static tiles read as one item rather than five loose letters. */
+  function describeRow(row, label) {
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", label);
+  }
+
   /* ==================== View switching ==================== */
   var createView = $("create-view");
   var playView = $("play-view");
@@ -109,6 +115,7 @@
     btn.type = "button";
     btn.className = "key" + (extraClass ? " " + extraClass : "");
     btn.textContent = label === "BACK" ? "⌫" : label;
+    if (label === "BACK") btn.setAttribute("aria-label", "Backspace");
     btn.addEventListener("click", function () { onKeyPress(label); });
     return btn;
   }
@@ -216,11 +223,16 @@
       var row = document.createElement("div");
       row.className = "row";
       row.dataset.row = i;
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", "Row " + (i + 1));
 
       for (var j = 0; j < 5; j++) {
         var cell = document.createElement("input");
         cell.className = "cell " + state.targets[i][j];
         cell.maxLength = 1;
+        cell.autocomplete = "off";
+        cell.setAttribute("aria-label",
+          "Row " + (i + 1) + ", letter " + (j + 1) + ", " + state.targets[i][j]);
         cell.dataset.row = i;
         cell.dataset.col = j;
         cell.addEventListener("input", onCellInput);
@@ -233,6 +245,7 @@
 
     var solRow = document.createElement("div");
     solRow.className = "row solution";
+    describeRow(solRow, "Solution: " + state.solution);
     for (var k = 0; k < 5; k++) {
       var t = document.createElement("div");
       t.className = "tile green";
@@ -386,6 +399,7 @@
       var gi = game.guesses.length - 1 - i; // reverse order: last guess on top
       var row = document.createElement("div");
       row.className = "row";
+      describeRow(row, game.guesses[gi] + ": " + targets[gi].join(", "));
       for (var j = 0; j < 5; j++) {
         var tile = document.createElement("div");
         tile.className = "tile " + targets[gi][j];
@@ -396,6 +410,7 @@
     }
     var solRow = document.createElement("div");
     solRow.className = "row solution";
+    describeRow(solRow, "Solution: " + game.solution);
     for (var k = 0; k < 5; k++) {
       var t = document.createElement("div");
       t.className = "tile green";

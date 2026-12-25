@@ -1,14 +1,8 @@
-<ul class="app-nav__list">
-    <li class="app-nav__item">
-        <a class="app-nav__link eyebrow" routerLink="/home" routerLinkActive="app-nav__link--active">Home</a>
-    </li>
-    <li class="app-nav__item">
-        <a class="app-nav__link eyebrow" routerLink="/portfolio" routerLinkActive="app-nav__link--active">Portfolio</a>
-    </li>
-    <li class="app-nav__item">
-        <a class="app-nav__link eyebrow" routerLink="/resume" routerLinkActive="app-nav__link--active">Curriculum Vitae</a>
-    </li>
-    <li class="app-nav__item">
-        <a class="app-nav__link eyebrow" routerLink="/contact" routerLinkActive="app-nav__link--active">Contact</a>
-    </li>
-</ul>
+<nav aria-label="Main">
+    <ul class="app-nav__list">
+        <li><a class="app-nav__link" routerLink="/" routerLinkActive="app-nav__link--active" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page">Home</a></li>
+        <li><a class="app-nav__link" routerLink="/portfolio" routerLinkActive="app-nav__link--active" ariaCurrentWhenActive="page">Case files</a></li>
+        <li><a class="app-nav__link" routerLink="/resume" routerLinkActive="app-nav__link--active" ariaCurrentWhenActive="page">CV</a></li>
+        <li><a class="app-nav__link" routerLink="/contact" routerLinkActive="app-nav__link--active" ariaCurrentWhenActive="page">Contact</a></li>
+    </ul>
+</nav>

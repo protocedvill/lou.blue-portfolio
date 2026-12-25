@@ -1,1 +1,254 @@
-/* Photo framing lives in styles.css as the shared .framed-photo utility. */
+:host {
+    display: block;
+}
+
+.story {
+    --scene-paper: #fff5e3;
+    --scene-muted: #e5e2df;
+    --scene-blue: #c1d4ff;
+    --scene-night: #101a28;
+}
+
+.scene {
+    display: grid;
+    grid-template: "scene" 1fr / minmax(0, 1fr);
+    isolation: isolate;
+    min-block-size: clamp(28rem, 74svh, 45rem);
+    background: var(--scene-night);
+    color: var(--scene-paper);
+    --scene-shade: linear-gradient(to right, #081019e8, #08101980 43%, transparent 80%);
+}
+
+.scene__stage,
+.scene__content {
+    grid-area: scene;
+    position: relative;
+}
+
+.scene__stage {
+    isolation: isolate;
+    overflow: clip;
+    pointer-events: none;
+    background: inherit;
+}
+
+.scene__stage::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    background:
+        linear-gradient(to top, #081019f5, #0810199e 27%, transparent 65%),
+        var(--scene-shade),
+        linear-gradient(#101a2826, #101a2826);
+}
+
+.scene__plate {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--scene-position, center);
+}
+
+.scene__content {
+    z-index: 1;
+    align-self: end;
+    padding-block: 2rem clamp(2.25rem, 5svh, 4rem);
+}
+
+.scene__copy {
+    max-width: 39rem;
+}
+
+.scene__meta {
+    margin-bottom: var(--space-2);
+    color: var(--scene-muted);
+    font-size: 1.02rem;
+}
+
+.scene__title {
+    max-width: 13ch;
+    font-size: clamp(3rem, 6.5vw, 6.3rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
+}
+
+.scene__dek,
+.opening__lede {
+    max-width: 40ch;
+    margin-top: 1.4rem;
+    font-size: clamp(1.22rem, 2.05vw, 1.65rem);
+    line-height: 1.35;
+}
+
+.scene__body {
+    max-width: 49ch;
+    margin-top: 0.9rem;
+    color: var(--scene-muted);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.4;
+}
+
+.scene__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+}
+
+.scene__link {
+    display: inline-flex;
+    gap: 0.6rem;
+    width: fit-content;
+    margin-top: 1.25rem;
+    color: var(--scene-blue);
+    font-size: 1.15rem;
+}
+
+.scene__link:hover {
+    color: var(--scene-paper);
+}
+
+.scene__link:focus-visible {
+    outline-color: var(--scene-blue);
+}
+
+
+.scene--honeypot {
+    background: #1c303c;
+}
+
+.scene--honeypot .scene__stage {
+    background: linear-gradient(125deg, #10202d 15%, #294c60 60%, #3e6579);
+}
+
+.scene__evidence {
+    position: absolute;
+    top: clamp(3.5rem, 12svh, 9rem);
+    right: -3vw;
+    width: min(71vw, 75rem);
+    transform: rotate(-4deg);
+}
+
+.scene__evidence img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #e0e6ecaa;
+    box-shadow: 0 0.75rem 5rem #08101980;
+}
+
+.scene--bike {
+    --scene-position: 56% 48%;
+    --camera-start-x: -5%;
+    --camera-end-x: 3%;
+}
+
+.scene--workshop {
+    --scene-position: 52% 37%;
+    --scene-shade: linear-gradient(to left, #081019de, #081019aa 55%, transparent 78%);
+    --camera-start-x: 4%;
+    --camera-end-x: -4%;
+}
+
+.scene--workshop .scene__copy {
+    margin-inline-start: auto;
+}
+
+.scene--security {
+    --scene-position: 51% 39%;
+    --camera-start-y: -5%;
+    --camera-end-y: 4%;
+}
+
+.scene-index {
+    display: grid;
+    gap: 0.8rem;
+    padding-block: 1.4rem 1.65rem;
+}
+
+.scene-index h2 {
+    font-size: 1.6rem;
+}
+
+.scene-index ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.scene-index a {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule-soft);
+    color: var(--ink);
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.scene-index a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.archive {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.archive h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+
+@media (max-width: 700px) {
+    .scene {
+        min-block-size: clamp(26rem, 69svh, 37rem);
+    }
+
+    .scene__stage::after {
+        background: linear-gradient(to top, #081019fa 3%, #081019cf 28%, #08101924 67%, transparent 85%);
+    }
+
+    .scene__content {
+        padding-bottom: clamp(1.75rem, 4svh, 2.75rem);
+    }
+
+    .scene:not(.scene--opening) .scene__content {
+        isolation: isolate;
+    }
+
+    .scene:not(.scene--opening) .scene__content::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 calc(-1 * var(--gutter));
+        pointer-events: none;
+        background: linear-gradient(to bottom, transparent, #081019c9 2rem, #081019 100%);
+    }
+
+    .scene__title {
+        max-width: 15ch;
+        font-size: clamp(2.9rem, 11vw, 4.85rem);
+    }
+
+    .scene--workshop .scene__copy {
+        margin-inline-start: 0;
+    }
+
+    .scene__evidence {
+        right: -16vw;
+        top: clamp(1rem, 7svh, 4.5rem);
+        width: 117vw;
+    }
+
+    .scene-index ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

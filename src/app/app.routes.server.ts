@@ -6,10 +6,11 @@ export const serverRoutes: ServerRoute[] = [
   // leaving it on Prerender makes the engine bail and Express emit its own
   // "Cannot GET" page instead of the branded one.
   { path: '', renderMode: RenderMode.Prerender },
-  { path: 'home', renderMode: RenderMode.Prerender },
+  { path: 'home', renderMode: RenderMode.Server },
   { path: 'portfolio', renderMode: RenderMode.Prerender },
   { path: 'resume', renderMode: RenderMode.Prerender },
   { path: 'contact', renderMode: RenderMode.Prerender },
   { path: 'privacy', renderMode: RenderMode.Prerender },
+  { path: '404', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Server },
 ];

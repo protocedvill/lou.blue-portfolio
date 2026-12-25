@@ -1,16 +1,9 @@
-<div class="container">
-    <div class="not-found certificate-frame paper-collage">
-        <div class="ornament-stamp not-found__stamp">
-            <span class="ornament-stamp__inner eyebrow">No such file</span>
-        </div>
-        <h2 class="not-found__code tabular">404</h2>
-        <hr class="rule--double">
-        <p class="not-found__lede">That page isn&rsquo;t in the archive. It may have been refiled, or the reference was wrong to begin with.</p>
-        <ul class="not-found__routes">
-            <li><a routerLink="/home">Home</a> &mdash; who I am and what this site runs on</li>
-            <li><a routerLink="/portfolio">Portfolio</a> &mdash; projects, sortable and filterable</li>
-            <li><a routerLink="/resume">Curriculum Vitae</a> &mdash; education, work, and skills</li>
-            <li><a routerLink="/contact">Contact</a> &mdash; email and profiles</li>
-        </ul>
-    </div>
+<div class="page not-found">
+    <p class="meta">Error 404</p>
+    <h1 class="not-found__title">That page isn&rsquo;t in the archive.</h1>
+    <p class="lede">Go back to the <a routerLink="/">home page</a>, look through the <a routerLink="/portfolio">case files</a>, read the <a routerLink="/resume">CV</a>, or <a routerLink="/contact">get in touch</a>.</p>
+    <p class="not-found__detour">Or play today&rsquo;s puzzle:</p>
 </div>
+<section class="page not-found__game" aria-label="Today's Reversl">
+    <app-daily-reversl></app-daily-reversl>
+</section>

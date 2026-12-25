@@ -1,0 +1,32 @@
+/* Sticky footer: on short pages (the home page at desktop heights) the footer
+   used to stop wherever the content ended, leaving a band of bare background
+   below its top rule. The column pins it to the bottom of the viewport while
+   letting it sit after the content on longer pages. */
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+@media screen {
+    :host:has(app-home) app-header {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        --paper: #101a28;
+        --ink: #fff5e3;
+        --muted: #e5e2df;
+        --rule: #fff5e368;
+        --rule-soft: #fff5e346;
+        --accent: #c1d4ff;
+    }
+}
+
+app-footer {
+    flex: 0 0 auto;
+}

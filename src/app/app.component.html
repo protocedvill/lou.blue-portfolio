@@ -1,6 +1,6 @@
-<a class="skip-link eyebrow" href="#main-content">Skip to content</a>
+<a class="skip-link" [attr.href]="skipHref" (click)="skipToContent($event, main)">Skip to content</a>
 <app-header></app-header>
-<main id="main-content" tabindex="-1" [@routeAnimations]="getAnimationData(outlet)">
+<main #main id="main-content" tabindex="-1" [@routeAnimations]="getAnimationData(outlet)">
   <router-outlet #outlet="outlet"></router-outlet>
 </main>
 <app-footer></app-footer>

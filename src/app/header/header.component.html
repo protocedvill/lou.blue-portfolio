@@ -1,16 +1,13 @@
-<header class="masthead">
-    <div class="container masthead__bar">
-        <h1 class="masthead__title">
-            <a class="masthead__ribbon" routerLink="/home">
-                <span class="masthead__name">Louison Savarese</span>
-            </a>
-        </h1>
-
-        <app-nav class="masthead__nav"></app-nav>
-
-        <div class="masthead__settings">
-            <app-palette-picker></app-palette-picker>
+<header class="masthead page">
+    <div class="masthead__top">
+        <span>Louison Savarese</span>
+        <span class="masthead__aside">
+            <span>Bloomington, Indiana</span>
             <app-theme-toggle></app-theme-toggle>
-        </div>
+        </span>
+    </div>
+    <div class="masthead__bar">
+        <a class="masthead__logo" routerLink="/" aria-label="lou.blue, home">lou<span class="masthead__tld">.blue</span></a>
+        <app-nav></app-nav>
     </div>
 </header>

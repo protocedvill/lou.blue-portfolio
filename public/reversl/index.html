@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reversl - Find the words</title>
+  <title>Reversl: Wordle, backwards · Louison Savarese</title>
+  <meta name="description" content="A reverse Wordle puzzle: you get the answer and the tile colours, and find the guesses. Make your own puzzle and share it with a link." />
+  <link rel="canonical" href="https://lou.blue/reversl/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reversl: Wordle, backwards" />
+  <meta property="og:description" content="You get the answer and the tile colours. Find the guesses." />
+  <meta property="og:url" content="https://lou.blue/reversl/" />
+  <meta property="og:image" content="https://lou.blue/social-card.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/crest.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -59,7 +67,7 @@
         <div id="preview-grid" class="grid"></div>
         <div class="share-box">
           <p class="hint">Copy the link below to share this game.</p>
-          <input id="share-link" readonly />
+          <input id="share-link" aria-label="Share link" readonly />
           <button type="button" id="copy-btn">Copy link</button>
         </div>
       </div>
@@ -75,15 +83,15 @@
 
       <div id="play-grid" class="grid"></div>
 
-      <p id="status" class="status"></p>
+      <p id="status" class="status" role="status"></p>
       <div class="actions">
         <button type="button" id="check-btn">Check all</button>
         <button type="button" id="reset-btn" class="ghost">Clear</button>
       </div>
 
-      <div id="keyboard"></div>
+      <div id="keyboard" role="group" aria-label="On-screen keyboard"></div>
 
-      <div id="win-banner" hidden>
+      <div id="win-banner" role="status" hidden>
         <h3>Solved!</h3>
         <p>Nice work. <button type="button" id="new-game-btn">Create your own</button></p>
       </div>
@@ -91,7 +99,7 @@
   </main>
 
   <footer>
-    <p>A reverse-Wordle clone. Games are shared via a base64 link.</p>
+    <p>A reverse-Wordle clone. Games are shared via a base64 link. <a href="/">Back to lou.blue</a></p>
   </footer>
 
   <script src="words.js"></script>

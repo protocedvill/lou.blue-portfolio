@@ -1,0 +1,74 @@
+@media (prefers-reduced-motion: no-preference) {
+    .opening__chevron {
+        animation: home-scroll-chevron 1.35s ease-in-out 0.25s 3;
+    }
+
+    @keyframes home-scroll-chevron {
+        0%, 100% { transform: translateY(-0.12rem) rotate(45deg); }
+        55% { transform: translateY(0.18rem) rotate(45deg); }
+    }
+}
+
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+    @media (prefers-reduced-motion: no-preference) {
+        .scene {
+            view-timeline: --home-scene block;
+        }
+
+        .scene__plate {
+            animation: home-scene-camera auto linear both;
+            animation-timeline: --home-scene;
+            animation-range: cover 0% cover 100%;
+        }
+
+        .opening__portrait {
+            animation: home-opening-portrait auto linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 46svh;
+        }
+
+        .opening__title {
+            animation: home-opening-title auto linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 46svh;
+        }
+
+        .scene__evidence {
+            animation: home-evidence-track auto linear both;
+            animation-timeline: --home-scene;
+            animation-range: cover 0% cover 100%;
+        }
+
+        .biography h2,
+        .archive h2 {
+            animation: home-text-enter auto ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 100%;
+        }
+
+        @keyframes home-scene-camera {
+            from { transform: translate(var(--camera-start-x, 0%), var(--camera-start-y, 4.5%)) scale(1); }
+            to { transform: translate(var(--camera-end-x, 0%), var(--camera-end-y, -4.5%)) scale(var(--camera-scale, 1.13)); }
+        }
+
+        @keyframes home-opening-portrait {
+            from { transform: translate(0, 0); }
+            to { transform: translate(3vw, 7svh) scale(1.025); }
+        }
+
+        @keyframes home-opening-title {
+            from { transform: translateY(0); }
+            to { transform: translateY(-13svh); }
+        }
+
+        @keyframes home-evidence-track {
+            from { transform: translateX(12vw) rotate(-8deg); }
+            to { transform: translateX(-12vw) rotate(1deg); }
+        }
+
+        @keyframes home-text-enter {
+            from { transform: translateY(2rem); }
+            to { transform: translateY(0); }
+        }
+    }
+}

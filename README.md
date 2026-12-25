@@ -2,15 +2,47 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.5.
 
-## Development server
-
-To start a local development server, run:
+## Development
 
 ```bash
-ng serve
+npm start          # dev server with live reload, http://localhost:4200/
+npm run build:dev  # unoptimised build with source maps, in dist/portfolio-dev
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Development builds use `src/environments/environment.development.ts` and mark every page `noindex`.
+
+## Production
+
+```bash
+npm run build                 # optimised build, in dist/portfolio
+npm run preview               # production build served at http://localhost:4000/
+npm run deploy -- --dry-run   # build, check, and list what would change on the live site
+npm run deploy                # build, check, and publish to /var/webbuild
+npm run deploy -- --rollback  # put back the version the last deploy replaced
+```
+
+Only `npm run deploy` touches the live site.
+
+### Apache
+
+Apache serves the prerendered files from `/var/webbuild/browser`. The `*:443` virtual host in `/etc/httpd/conf.d/lou.blue-le-ssl.conf` includes:
+
+```apache
+# The site's own 404 page
+ErrorDocument 404 /404/index.html
+# One hostname, and one address for the home page
+RewriteCond %{HTTP_HOST} ^www\.lou\.blue$ [NC]
+RewriteRule ^ https://lou.blue%{REQUEST_URI} [L,NE,R=301]
+RewriteRule ^/home/?$ https://lou.blue/ [L,R=301]
+```
+
+The `*:80` virtual host in `lou.blue.conf` redirects everything to `https://lou.blue`.
+
+`www.lou.blue` has no DNS record and isn't on the certificate, so the `www` redirects only take effect once both are added.
+
+### Adding a page
+
+Give its route a `title` and `description` in `src/app/app.routes.ts`, add it to `src/app/app.routes.server.ts` and `src/server.ts`, and list it in `public/sitemap.xml`.
 
 ## Code scaffolding
 
@@ -25,16 +57,6 @@ For a complete list of available schematics (such as `components`, `directives`,
 ```bash
 ng generate --help
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
 ## Running unit tests
 

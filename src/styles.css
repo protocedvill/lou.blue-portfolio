@@ -1,211 +1,219 @@
 /* ==========================================================================
-   Vintage academic design system
-   Tokens + reusable utilities shared by every component. Component-level
-   CSS should stay thin and draw from here rather than re-declaring palette,
-   type, or ornament rules (keeps us under Angular's anyComponentStyle budget).
+   Carnet design system
+   One serif (EB Garamond) on warm paper, black rules, and a single ink-blue
+   accent reserved for links. Tokens and shared primitives live here; component
+   CSS stays thin and draws from these (keeps us under Angular's
+   anyComponentStyle budget).
    ========================================================================== */
 
 :root {
-  /* Palette — role-based tokens, not literal color names, since the site now
-     ships 4 swappable blue palettes (below) plus a light/dark reading mode.
-     This block is the "prussian" palette's light values, and doubles as the
-     fallback before the palette picker's data-palette attribute is set. */
-  --parchment: #f3ecdd;
-  --parchment-card: #e3ddcb;
-  --ink: #1b2a4a;
-  --ink-soft: #3f5170;
-  --accent: #1d4e89;
-  --link: #4a72a3;
-  --trim: #a67c3d;
+  --paper: #f4efe4;
+  --paper-raised: #fbf8f0;
+  --ink: #1f1d1a;
+  --ink-soft: #4a453e;
+  --muted: #6a6358;
+  /* Heavy rules divide sections; soft rules divide entries within one. */
+  --rule: #1f1d1a;
+  --rule-soft: #d9d0bd;
+  --leader: #b3a991;
+  --accent: #23408e;
 
-  /* Swatch colors for the theme menu: each palette's light-mode accent, needed
-     as fixed values because the menu shows all four at once. Keep in step with
-     the --accent of each palette block below. */
-  --swatch-prussian: #1d4e89;
-  --swatch-blueprint: #1a6bb8;
-  --swatch-delft: #2158a0;
-  --swatch-peacock: #0f6d8c;
+  --font-serif: 'EB Garamond', Garamond, 'Iowan Old Style', Georgia, serif;
+  --measure: 66ch;
+  --page-width: 68rem;
+  --gutter: clamp(1rem, 5vw, 3rem);
 
-  /* Type */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.6rem;
-  --step-3: 2.1rem;
-  --step-4: 2.75rem;
-  --measure: 65ch;
-
-  /* Spacing */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
+  --space-5: 3.5rem;
 
-  /* Shape */
-  --radius: 2px;
-  /* Shadows are tinted with the active palette's ink rather than a fixed brown,
-     so a cool blueprint page doesn't cast warm shadows. Substitution happens at
-     use site, so this one declaration re-resolves per palette and per theme. */
-  --shadow-tint: var(--ink);
-  --shadow-soft:
-    0 2px 10px color-mix(in srgb, var(--shadow-tint) 18%, transparent),
-    0 1px 2px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
-
-  /* Motion */
-  --transition-standard: 180ms ease;
-
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.169  0 0 0 0 0.125  0 0 0 0 0.094  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --transition-standard: 160ms ease;
 
   color-scheme: light;
 }
 
-/* Dark "reading room" mode — a deliberately dim, midnight-ink palette, not an inversion.
-   Each block below is one palette's dark variant; unqualified (no data-palette) = prussian. */
+/* Dark mode keeps the same paper-and-ink logic: warm near-black paper, cream
+   ink, and a lighter accent so links still clear 4.5:1. */
 :root[data-theme="dark"] {
-  --parchment: #0f1620;
-  --parchment-card: #17202e;
-  --ink: #dfe6f0;
-  --ink-soft: #a9b8cc;
-  --accent: #4f8fd1;
-  --link: #7fa8d9;
-  --trim: #c9a227;
-  --shadow-tint: color-mix(in srgb, var(--parchment) 12%, #000);
+  --paper: #171512;
+  --paper-raised: #211e1a;
+  --ink: #ece5d8;
+  --ink-soft: #c9c0b0;
+  --muted: #a69c89;
+  --rule: #8f8675;
+  --rule-soft: #3a352e;
+  --leader: #5a5346;
+  --accent: #a9bdf0;
 
   color-scheme: dark;
 }
 
-/* Blueprint / cyanotype — bright architect's-blue ink and pop, pale linework trim */
-:root[data-palette="blueprint"] {
-  --parchment: #eef4fb;
-  --parchment-card: #dbe7f5;
-  --ink: #0b3d68;
-  --ink-soft: #3d6690;
-  --accent: #1a6bb8;
-  --link: #3a8bc2;
-  --trim: #6fa0c9;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-:root[data-palette="blueprint"][data-theme="dark"] {
-  --parchment: #071523;
-  --parchment-card: #0d1f33;
-  --ink: #cfe3f5;
-  --ink-soft: #93b6d1;
-  --accent: #4fa3e0;
-  --link: #62aee0;
-  --trim: #a9cbe8;
-}
-
-/* Delft / willow porcelain — cobalt on cream, gilt-rimmed china */
-:root[data-palette="delft"] {
-  --parchment: #f5f3ec;
-  --parchment-card: #e8ecf0;
-  --ink: #1c3f66;
-  --ink-soft: #4a6f96;
-  --accent: #2158a0;
-  --link: #3a6bb0;
-  --trim: #c2a45e;
-}
-
-:root[data-palette="delft"][data-theme="dark"] {
-  --parchment: #10161c;
-  --parchment-card: #182430;
-  --ink: #dbe6f0;
-  --ink-soft: #9db4c8;
-  --accent: #5b9bd9;
-  --link: #6fb0e6;
-  --trim: #cbb273;
-}
-
-/* Peacock / royal jewel-tone — teal-blue ink and pop, opulent gold trim only */
-:root[data-palette="peacock"] {
-  --parchment: #f2ece0;
-  --parchment-card: #e6ded0;
-  --ink: #0d3b4f;
-  --ink-soft: #3a6b7d;
-  --accent: #0f6d8c;
-  --link: #1f8fa8;
-  --trim: #b8860b;
-}
-
-:root[data-palette="peacock"][data-theme="dark"] {
-  --parchment: #0c1a1d;
-  --parchment-card: #142b2f;
-  --ink: #cfe8e2;
-  --ink-soft: #8fb8b0;
-  --accent: #2fa8c4;
-  --link: #5fc2c9;
-  --trim: #d4af37;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-body);
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;
   color: var(--ink);
-  background-color: var(--parchment);
-  background-image: var(--paper-grain);
-  background-repeat: repeat;
+  background-color: var(--paper);
   transition: background-color var(--transition-standard), color var(--transition-standard);
 }
 
-:root[data-theme="dark"] body {
-  background-image:
-    radial-gradient(ellipse 900px 500px at 50% -10%, color-mix(in srgb, var(--trim) 20%, transparent), transparent 60%),
-    var(--paper-grain);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  color: var(--ink);
-  /* Display serif set large wants slightly tighter tracking and no orphaned
-     last words; components that need positive tracking override this. */
-  letter-spacing: -0.01em;
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 500;
   line-height: 1.15;
   text-wrap: balance;
+}
+
+p, ul, ol, figure {
+  margin: 0;
 }
 
 p, li {
   text-wrap: pretty;
 }
 
-/* Caps the line length of running prose at a comfortable measure. Opt-in per
-   block, since not every paragraph on the site is a column of body copy. */
-.measure,
-.measure p,
-.measure li {
-  max-width: var(--measure);
-}
-
-.measure p,
-.measure li {
-  line-height: 1.6;
-}
-
-/* Dates, GPAs, case numbers — figures that should line up column-wise. */
-.tabular {
-  font-variant-numeric: tabular-nums;
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--link);
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--trim);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Every button on the site is a custom control, so a shared pressed state is
-   safe here and saves repeating it in each component. */
-button {
-  transition: transform var(--transition-standard);
+/* The page column shared by header, main content and footer. */
+.page {
+  width: min(100% - 2 * var(--gutter), var(--page-width));
+  margin-inline: auto;
 }
 
-button:active {
-  transform: translateY(1px);
+/* Section dividers: a full-width black rule, as between articles in print. */
+.section {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+/* Record data: dates, case numbers, provenance. Quieter than body copy. */
+.meta {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.lede {
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.03em;
+}
+
+/* Running copy made of several blocks: paragraphs and lists with a steady
+   rhythm and a readable line length. */
+.prose > * + * {
+  margin-top: var(--space-2);
+}
+
+.prose p,
+.prose li {
+  max-width: var(--measure);
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+/* A table-of-contents list: title, dotted leader, then a right-hand value. */
+.leaders {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.leaders__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.3rem;
+}
+
+.leaders__row::after {
+  content: "";
+  order: 1;
+  flex: 1 1 2rem;
+  border-bottom: 2px dotted var(--leader);
+  transform: translateY(-0.3em);
+}
+
+.leaders__value {
+  order: 2;
+  color: var(--muted);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+a.leaders__row:hover {
+  color: var(--accent);
+}
+
+/* Too narrow for a leader: the value drops under the title instead. */
+@media (max-width: 520px) {
+  .leaders__row {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .leaders__row::after {
+    display: none;
+  }
+}
+
+/* Focused by script after navigation and by the skip link; not a control. */
+main:focus {
+  outline: none;
 }
 
 /* Keyboard users land here first and can jump the header and nav. */
@@ -215,8 +223,8 @@ button:active {
   top: 0;
   z-index: 10;
   transform: translateY(-150%);
-  background: var(--accent);
-  color: var(--parchment);
+  background: var(--ink);
+  color: var(--paper);
   padding: var(--space-1) var(--space-2);
   text-decoration: none;
   transition: transform var(--transition-standard);
@@ -224,183 +232,28 @@ button:active {
 
 .skip-link:focus-visible {
   transform: translateY(var(--space-1));
-  color: var(--parchment);
+  color: var(--paper);
 }
 
-/* Short labels only — never body copy, small-caps hurts paragraph legibility */
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-variant: small-caps;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
-}
-
-.rule--ornamental {
-  border: none;
-  border-top: 1px solid var(--trim);
-  border-bottom: 1px solid var(--trim);
-  height: 3px;
-  margin: var(--space-2) auto;
-  width: 60%;
-  opacity: 0.6;
-}
-
-.certificate-frame {
-  background-color: var(--parchment-card);
-  border: 1px solid var(--trim);
-  outline: 1px solid var(--parchment-card);
-  outline-offset: -6px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
-  padding: var(--space-3);
-}
-
-/* Photographic prints: heavy ink border with a gilt rule floated off it. */
-.framed-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 3px solid var(--ink);
-  outline: 1px solid var(--trim);
-  outline-offset: 4px;
-  box-shadow: var(--shadow-soft);
-}
-
-.seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background-color: var(--accent);
-  color: var(--parchment);
-  font-family: var(--font-display);
-  box-shadow: var(--shadow-soft);
-}
-
-/* ==========================================================================
-   Ornament utilities — Victorian-scrapbook decorative primitives.
-   Reusable across pages so a later revision round only has to retune these,
-   not hand-roll new decoration per component.
-   ========================================================================== */
-
-/* A strip of "washi tape" pinning down whatever it's applied to. */
-.ornament-tape {
-  position: relative;
-}
-
-.ornament-tape::before {
-  content: "";
+.visually-hidden {
   position: absolute;
-  top: -0.9rem;
-  left: 50%;
-  width: 5rem;
-  height: 1.6rem;
-  transform: translateX(-50%) rotate(-4deg);
-  background: repeating-linear-gradient(
-    45deg,
-    color-mix(in srgb, var(--accent) 45%, var(--parchment) 55%) 0 3px,
-    color-mix(in srgb, var(--accent) 32%, var(--parchment) 68%) 3px 6px
-  );
-  opacity: 0.75;
-  box-shadow: var(--shadow-soft);
-  pointer-events: none;
-  animation: tape-flutter 5s ease-in-out infinite;
-}
-
-@keyframes tape-flutter {
-  0%, 100% { transform: translateX(-50%) rotate(-4deg); }
-  50% { transform: translateX(-50%) rotate(-2.5deg); }
-}
-
-/* A simplified postage-stamp badge: dashed "perforated" outer edge, solid inner frame. */
-.ornament-stamp {
-  display: inline-block;
-  background: var(--parchment-card);
-  border: 2px dashed var(--trim);
-  padding: 0.3rem;
-}
-
-.ornament-stamp__inner {
-  border: 1px solid var(--trim);
-  padding: var(--space-1) var(--space-2);
-  text-align: center;
-}
-
-/* A card slightly askew, as if pinned to a corkboard. */
-.card--tilted {
-  transform: rotate(-1.5deg);
-}
-
-.card--tilted--right {
-  transform: rotate(1.5deg);
-}
-
-.rule--double {
-  border: none;
-  border-top: 3px double var(--trim);
-  margin: var(--space-3) auto;
-  width: 60%;
-  opacity: 0.7;
-}
-
-.rule--dashed {
-  border: none;
-  border-top: 2px dashed var(--trim);
-  margin: var(--space-3) auto;
-  width: 60%;
-  opacity: 0.7;
-}
-
-/* Opt-in ledger/graph-paper texture layered atop the base paper grain, for a
-   denser, more collaged feel. Apply per-section, not globally on body. */
-.paper-collage {
-  background-image:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--trim) 10%, transparent) 0 1px, transparent 1px 32px),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--trim) 10%, transparent) 0 1px, transparent 1px 32px),
-    var(--paper-grain);
-}
-
-/* Generic "pop in" scroll-reveal: pair with the appRevealOnScroll directive,
-   which adds .is-revealed the first time the host enters the viewport. */
-.reveal-pop {
-  opacity: 0;
-  transform: scale(1.4);
-  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.reveal-pop.is-revealed {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* A slow, faint breathing glow on the gilt/trim border — light catching foil. */
-.gilt-shimmer {
-  animation: gilt-shimmer-pulse 6s ease-in-out infinite;
-}
-
-@keyframes gilt-shimmer-pulse {
-  0%, 100% {
-    border-color: var(--trim);
-    box-shadow: var(--shadow-soft);
-  }
-  50% {
-    border-color: color-mix(in srgb, var(--trim) 60%, white 40%);
-    box-shadow: var(--shadow-soft), 0 0 8px color-mix(in srgb, var(--trim) 35%, transparent);
-  }
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ==========================================================================
-   State primitives — loading skeletons, notices, and inline actions. Shared so
-   any page that grows an async list gets the same treatment for free.
+   State primitives: loading skeletons, notices, and inline actions.
    ========================================================================== */
 
 .skeleton {
   display: block;
-  background: color-mix(in srgb, var(--ink-soft) 22%, transparent);
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
 
@@ -419,62 +272,44 @@ button:active {
 }
 
 .status-line {
-  margin: var(--space-2) auto 0;
-  text-align: center;
-  color: var(--ink-soft);
+  margin-top: var(--space-2);
+  color: var(--muted);
   font-style: italic;
 }
 
-/* Dashed border reads as a provisional slip pinned into the layout, distinct
-   from the solid-ruled certificate frames that hold real content. */
 .notice {
-  max-width: 55rem;
-  margin: var(--space-3) auto 0;
-  padding: var(--space-3);
-  text-align: center;
-  background: var(--parchment-card);
-  border: 1px dashed var(--trim);
+  margin-top: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
   color: var(--ink-soft);
 }
 
-.notice__action {
-  margin-top: var(--space-2);
-  background: transparent;
+/* Looks like a link, behaves like a button: for in-page actions. */
+.text-button {
+  background: none;
+  border: none;
+  padding: 0.3rem 0;
   color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 0.35rem 1rem;
-  font: inherit;
-  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
   cursor: pointer;
-  transition: background-color var(--transition-standard), color var(--transition-standard);
 }
 
-.notice__action:hover {
-  background: var(--accent);
-  color: var(--parchment);
+.text-button:hover {
+  color: var(--ink);
 }
 
 @media print {
   app-header,
-  app-nav,
   app-footer {
     display: none;
   }
 
   body {
-    background-color: #ffffff;
-    background-image: none;
+    background: #ffffff;
     color: #000000;
-  }
-
-  .ornament-tape::before {
-    display: none;
-  }
-
-  .card--tilted,
-  .card--tilted--right {
-    transform: none;
   }
 }
 
@@ -485,22 +320,146 @@ button:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button:active {
-    transform: none;
-  }
-
   .skeleton {
     animation: none;
   }
+}
 
-  .ornament-tape::before,
-  .gilt-shimmer {
-    animation: none;
+/* ==========================================================================
+   Full-screen image viewer (case files). The overlay owns the viewport and
+   dims the page behind it.
+   ========================================================================== */
+.lightbox {
+  --lb-text: #f4efe4;
+  --lb-glass: rgba(244, 239, 228, 0.12);
+  --lb-glass-border: rgba(244, 239, 228, 0.4);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: rgba(20, 18, 15, 0.94);
+  animation: lightbox-fade var(--transition-standard);
+}
+
+.lightbox:focus {
+  outline: none;
+}
+
+/* The caption is pinned to the overlay's bottom band rather than sitting in
+   this column, so the image (and the arrows centred on it) stays on the
+   viewport's midline. */
+.lightbox__stage {
+  display: flex;
+  justify-content: center;
+  max-width: min(92vw, 1200px);
+}
+
+.lightbox__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Room on both sides for the arrows so wide images never push them off. */
+  max-width: min(100%, calc(100vw - 8.5rem));
+}
+
+.lightbox__media img {
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+}
+
+.lightbox__stage figcaption {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-3);
+  transform: translateX(-50%);
+  width: min(92vw, var(--measure));
+  color: var(--lb-text);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Icons are inline SVGs (stroke follows currentColor) so they centre
+   optically in the circle rather than riding a font baseline. */
+.lightbox__close,
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--lb-glass);
+  color: var(--lb-text);
+  border: 1px solid var(--lb-glass-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color var(--transition-standard), color var(--transition-standard);
+}
+
+.lightbox__close {
+  position: fixed;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 3rem;
+  height: 3rem;
+}
+
+.lightbox__close svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.lightbox__nav--prev {
+  left: -4rem;
+}
+
+.lightbox__nav--next {
+  right: -4rem;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: var(--lb-text);
+  color: #1f1d1a;
+}
+
+/* Keep the arrows on-screen on narrow viewports. */
+@media (max-width: 700px) {
+  .lightbox__nav--prev {
+    left: 0.5rem;
   }
 
-  .reveal-pop {
-    transition: none;
-    opacity: 1;
-    transform: none;
+  .lightbox__nav--next {
+    right: 0.5rem;
+  }
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox {
+    animation: none;
   }
 }

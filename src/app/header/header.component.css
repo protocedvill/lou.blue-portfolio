@@ -1,102 +1,49 @@
 .masthead {
-    border-bottom: 1px solid var(--trim);
-    margin-bottom: var(--space-2);
+    padding-top: var(--space-2);
 }
 
-/* One rule: name, then the section links, then the settings cluster. The name
-   and the settings block are fixed-width bookends so the links stay optically
-   centered in the bar rather than centered on the leftover space. */
-.masthead__bar {
+/* Byline above the nameplate, as on a periodical's front page. */
+.masthead__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 var(--space-2);
+    padding-bottom: 0.4rem;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.masthead__aside {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding-top: var(--space-1);
-    padding-bottom: var(--space-1);
 }
 
-/* The h1 kept the default heading font size and line box, which pushed the
-   ribbon off the bar's centre line — reset both and let flex do the centring. */
-.masthead__title {
+.masthead__bar {
     display: flex;
-    align-items: center;
-    margin: 0;
-    font-size: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding: 0.6rem 0 0.8rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+
+.masthead__logo {
+    font-size: clamp(2.5rem, 6vw, 3.25rem);
     line-height: 1;
-    flex-shrink: 0;
-}
-
-/* Ribbon banner: a bar with pointed triangular ends, like a folded award ribbon. */
-.masthead__ribbon {
-    position: relative;
-    display: flex;
-    align-items: center;
-    background: var(--accent);
-    padding: 0.3rem 0.9rem;
-    margin: 0 0.55rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
     text-decoration: none;
 }
 
-.masthead__ribbon::before,
-.masthead__ribbon::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 0.55rem;
-    background: var(--accent);
+.masthead__logo:hover {
+    color: var(--ink);
 }
 
-.masthead__ribbon::before {
-    left: -0.55rem;
-    clip-path: polygon(0 50%, 100% 0, 100% 100%);
-}
-
-.masthead__ribbon::after {
-    right: -0.55rem;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-.masthead__name {
-    font-family: var(--font-display);
-    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    line-height: 1.4;
-    white-space: nowrap;
-    color: var(--parchment);
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 -1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.masthead__nav {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-/* The two controls read as one settings panel: the cluster owns the frame and
-   the children are separated by a single rule. */
-.masthead__settings {
-    display: flex;
-    align-items: stretch;
-    flex-shrink: 0;
-    background: var(--parchment-card);
-    border: 1px solid var(--trim);
-    border-radius: var(--radius);
-}
-
-.masthead__settings > * + * {
-    border-left: 1px solid var(--trim);
-}
-
-@media (max-width: 860px) {
-    /* Too tight for three columns: the links drop to their own line and the
-       name and settings keep the top row. */
-    .masthead__bar {
-        flex-wrap: wrap;
-        justify-content: space-between;
-    }
-
-    .masthead__nav {
-        order: 3;
-        flex-basis: 100%;
-    }
+.masthead__tld {
+    color: var(--accent);
 }

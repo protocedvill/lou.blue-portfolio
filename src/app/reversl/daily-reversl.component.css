@@ -1,0 +1,135 @@
+/* Tile colours step down in lightness (yellow, gray, green) so they can be
+   told apart without relying on hue. */
+:host {
+    --tile-green: #3f6b3a;
+    --tile-yellow: #e0bf52;
+    --tile-gray: #a39a88;
+    display: block;
+}
+
+.reversl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-4) var(--space-5);
+    align-items: start;
+}
+
+.reversl__intro {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--ink-soft);
+}
+
+.reversl__title {
+    font-size: 2rem;
+    color: var(--ink);
+}
+
+.reversl__board {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.reversl__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem var(--space-2);
+}
+
+.reversl__tiles {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    color: #1f1d1a;
+}
+
+.tile--green {
+    background: var(--tile-green);
+    color: #fbf8f0;
+}
+
+.tile--yellow {
+    background: var(--tile-yellow);
+}
+
+.tile--gray {
+    background: var(--tile-gray);
+}
+
+.reversl__field {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.reversl__field input {
+    width: 7.5rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.6rem;
+    font: inherit;
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+}
+
+.reversl__field input[readonly] {
+    border-color: var(--rule-soft);
+    color: var(--muted);
+}
+
+.reversl__check {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    background: none;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+}
+
+.reversl__check:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--paper);
+}
+
+.reversl__check:disabled {
+    border-color: var(--rule-soft);
+    color: var(--muted);
+    cursor: default;
+}
+
+.reversl__message {
+    flex-basis: 100%;
+    min-height: 1.6em;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+}
+
+.reversl__row--answer {
+    align-items: center;
+}
+
+.reversl__done {
+    min-height: 1.6em;
+    font-size: 1.3rem;
+}
+
+@media (max-width: 400px) {
+    .tile {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}

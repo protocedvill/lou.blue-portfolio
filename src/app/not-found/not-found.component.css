@@ -1,52 +1,21 @@
 .not-found {
-    position: relative;
-    max-width: 40rem;
-    margin: var(--space-4) auto;
-    padding: var(--space-4) var(--space-3);
-    text-align: center;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 48rem;
+    padding-block: var(--space-5) var(--space-4);
 }
 
-/* Pinned across the corner like a rejection stamp on a returned envelope. */
-.not-found__stamp {
-    position: absolute;
-    top: var(--space-2);
-    right: var(--space-2);
-    transform: rotate(6deg);
+.not-found__title {
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    line-height: 1.05;
 }
 
-.not-found__code {
-    margin: var(--space-3) 0 0;
-    font-size: clamp(3rem, 12vw, 6rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--accent);
-}
-
-.not-found__lede {
-    max-width: var(--measure);
-    margin: 0 auto;
+.not-found__detour {
+    font-size: 1.3rem;
     color: var(--ink-soft);
 }
 
-.not-found__routes {
-    list-style: none;
-    margin: var(--space-3) auto 0;
-    padding: 0;
-    max-width: var(--measure);
-    text-align: left;
-}
-
-.not-found__routes li + li {
-    margin-top: var(--space-1);
-    padding-top: var(--space-1);
-    border-top: 1px dashed var(--trim);
-}
-
-@media (max-width: 480px) {
-    .not-found__stamp {
-        position: static;
-        display: inline-block;
-        transform: rotate(-3deg);
-        margin-bottom: var(--space-2);
-    }
+.not-found__game {
+    padding-block: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--rule);
 }

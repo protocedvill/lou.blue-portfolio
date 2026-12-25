@@ -1,97 +1,143 @@
-<div class="container">
-    <h2 class="text-center pt-2">Portfolio</h2>
-    <hr class="rule--ornamental">
+<div class="page cases-page">
+    <header class="cases-intro">
+        <h1>Case files</h1>
+        <p>Projects, jobs and roles since 2023.</p>
+    </header>
 
-    <!-- Skeleton folder tabs while the case file XML loads. Matches the closed-row
-         shape so the page doesn't reflow when the real files arrive. -->
-    <ul class="case-files" *ngIf="loading" aria-hidden="true">
-        <li class="case-file" *ngFor="let n of [1, 2, 3]">
-            <div class="case-file__tab">
-                <span class="case-file__thumb skeleton"></span>
-                <span class="case-file__tab-text">
-                    <span class="skeleton skeleton--line"></span>
-                    <span class="skeleton skeleton--line skeleton--line-short"></span>
-                </span>
+    <div class="catalogue catalogue--loading" *ngIf="loading" aria-hidden="true">
+        <div>
+            <span class="skeleton skeleton--line skeleton--line-short catalogue__year-skeleton"></span>
+            <div class="catalogue__row-skeleton" *ngFor="let row of [1, 2, 3, 4]">
+                <span class="skeleton skeleton--line"></span>
+                <span class="skeleton skeleton--line skeleton--line-short"></span>
             </div>
-        </li>
-    </ul>
-    <p class="status-line" *ngIf="loading" role="status">Loading projects&hellip;</p>
+        </div>
+        <div class="case-preview skeleton catalogue__preview-skeleton"></div>
+    </div>
+    <p class="status-line" *ngIf="loading" role="status">Loading the case files&hellip;</p>
 
     <div class="notice" *ngIf="loadError" role="alert">
-        <p class="mb-0">The projects couldn&rsquo;t be loaded.</p>
-        <button type="button" class="notice__action" (click)="load()">Try again</button>
+        <p>The case files couldn&rsquo;t be loaded. <button type="button" class="text-button" (click)="load()">Try again</button></p>
     </div>
 
-    <div class="case-files__toolbar" *ngIf="items.length">
-        <div class="case-files__sort">
-            <select id="case-sort"
-                    aria-label="Sort projects"
-                    title="Sort projects"
-                    [value]="sortOrder"
-                    (change)="setSort($any($event.target).value)">
-                <option value="best">Best</option>
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
+    <div class="catalogue-controls" *ngIf="!loading && !loadError && cases.length">
+        <div class="filters" role="group" aria-label="Filter by subject">
+            <button type="button" class="filters__option" [attr.aria-pressed]="activeTag === null"
+                    (click)="setTagFilter(null)">All subjects</button>
+            <button type="button" class="filters__option" *ngFor="let tag of allTags"
+                    [attr.aria-pressed]="activeTag === tag" (click)="setTagFilter(tag)">{{ tag }}</button>
+        </div>
+        <div class="filters-select">
+            <label for="case-subject">Subject</label>
+            <select id="case-subject" #subject [value]="activeTag ?? ''" (change)="setTagFilter(subject.value || null)">
+                <option value="">All subjects</option>
+                <option *ngFor="let tag of allTags" [value]="tag">{{ tag }}</option>
             </select>
         </div>
-        <div class="case-files__tags" role="group" aria-label="Filter by tag">
-            <button type="button"
-                    class="case-files__tag-btn"
-                    [class.is-active]="activeTag === null"
-                    [attr.aria-pressed]="activeTag === null"
-                    (click)="setTagFilter(null)">All</button>
-            <button type="button"
-                    class="case-files__tag-btn"
-                    *ngFor="let tag of allTags"
-                    [class.is-active]="activeTag === tag"
-                    [attr.aria-pressed]="activeTag === tag"
-                    (click)="setTagFilter(tag)">{{ tag }}</button>
-        </div>
+        <p class="catalogue-count" aria-live="polite">{{ visibleCases.length }} {{ visibleCases.length === 1 ? 'case' : 'cases' }}</p>
     </div>
 
-    <div class="notice" *ngIf="!loading && !loadError && !visibleItems.length">
-        <p class="mb-0" *ngIf="items.length">No project carries the <strong>{{ activeTag }}</strong> tag.</p>
-        <p class="mb-0" *ngIf="!items.length">There are no projects to show at the moment.</p>
-        <button type="button" class="notice__action" *ngIf="items.length" (click)="setTagFilter(null)">Show all projects</button>
-    </div>
-
-    <ul class="case-files">
-        <li class="case-file" *ngFor="let item of visibleItems; let i = index" [class.is-open]="expandedIndex === i">
-            <button type="button"
-                    class="case-file__tab"
-                    [id]="'case-file-tab-' + i"
-                    [attr.aria-expanded]="expandedIndex === i"
-                    [attr.aria-controls]="'case-file-panel-' + i"
-                    (click)="toggle(i)"
-                    (keydown.escape)="collapse(i)">
-                <img [src]="item.image" alt="" class="case-file__thumb">
-                <span class="case-file__tab-text">
-                    <span class="case-file__title eyebrow">{{ item.title }}</span>
-                    <span class="case-file__tab-tags" *ngIf="item.tags?.length">
-                        <span class="case-file__tag-badge" *ngFor="let tag of item.tags">{{ tag }}</span>
-                    </span>
-                </span>
-                <span class="case-file__chevron" aria-hidden="true">&#8250;</span>
-            </button>
-            <div class="case-file__panel-wrapper"
-                 [id]="'case-file-panel-' + i"
-                 role="region"
-                 [attr.aria-labelledby]="'case-file-tab-' + i">
-                <div class="case-file__panel-inner">
-                    <p class="case-file__meta tabular">Case File No. {{ i + 1 }} of {{ visibleItems.length }}</p>
-                    <div class="case-file__body">
-                        <img [src]="item.image" [alt]="item.title" class="case-file__image framed-photo">
-                        <div class="case-file__content">
-                            <p>{{ item.description }}</p>
-                            <ul class="case-file__links" *ngIf="item.links?.length">
-                                <li *ngFor="let link of item.links">
-                                    <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
-                                </li>
-                            </ul>
+    <div class="catalogue" *ngIf="!loading && !loadError && groups.length">
+        <div class="catalogue__index">
+            <section class="year" *ngFor="let group of groups" [attr.aria-labelledby]="'year-' + group.year">
+                <h2 class="year__label" [id]="'year-' + group.year">{{ group.year }}</h2>
+                <ul class="record-list">
+                    <li class="entry" *ngFor="let file of group.cases"
+                        [class.is-open]="expandedNo === file.no" [class.is-previewed]="previewNo === file.no"
+                        (keydown.escape)="collapse(file.no)">
+                        <button type="button" class="entry__toggle" [id]="'case-toggle-' + file.no"
+                                [attr.aria-expanded]="expandedNo === file.no" [attr.aria-controls]="'case-panel-' + file.no"
+                                (pointerenter)="selectPreview(file.no)" (focus)="selectPreview(file.no)" (click)="toggle(file.no)">
+                            <span class="entry__number" aria-hidden="true">{{ file.no }}</span>
+                            <img class="entry__thumb" [class.is-photo]="isPhoto(file)" [src]="previewImage(file)" alt="" loading="lazy">
+                            <span class="entry__text">
+                                <span class="entry__title">{{ file.heading }}</span>
+                                <span class="entry__subjects" *ngIf="file.metadata">{{ file.metadata }}</span>
+                            </span>
+                            <span class="entry__marker" aria-hidden="true"></span>
+                        </button>
+                        <div class="entry__panel" [id]="'case-panel-' + file.no" role="region"
+                             [attr.aria-labelledby]="'case-toggle-' + file.no" [hidden]="expandedNo !== file.no">
+                            <div class="entry__content prose">
+                                <ng-container *ngFor="let block of file.item.description">
+                                    <p *ngIf="block.kind === 'paragraph'" [innerHTML]="block.html"></p>
+                                    <ul *ngIf="block.kind === 'list'">
+                                        <li *ngFor="let detail of block.items" [innerHTML]="detail"></li>
+                                    </ul>
+                                </ng-container>
+                                <p class="entry__links" *ngIf="file.item.links.length">
+                                    <a *ngFor="let link of file.item.links" [href]="link.url" target="_blank" rel="noopener"
+                                       [class.is-primary]="link.primary">{{ link.label }}</a>
+                                </p>
+                            </div>
+                            <button type="button" class="entry__image" #entryImage
+                                    (click)="openLightbox(file.no, entryImage)"
+                                    [attr.aria-label]="'Enlarge the image for ' + file.item.title">
+                                <img [src]="previewImage(file)" [alt]="file.item.title" loading="lazy">
+                            </button>
                         </div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <aside class="case-preview" aria-label="Case preview" *ngIf="previewCase as preview">
+            @for (file of [preview]; track file.no) {
+                <article class="case-preview__card">
+                    <button type="button" class="case-preview__frame" #previewFrame
+                            (click)="openLightbox(file.no, previewFrame)"
+                            [attr.aria-label]="'Enlarge the image for ' + file.item.title">
+                        <span class="case-preview__plate">
+                            <img class="case-preview__image" [class.is-photo]="isPhoto(file)"
+                                 [src]="previewImage(file)" alt="" loading="lazy">
+                        </span>
+                        <span class="case-preview__enlarge" aria-hidden="true">↗</span>
+                    </button>
+                    <div class="case-preview__copy">
+                        <p class="case-preview__meta">Case {{ file.no }} · {{ year(file) }}</p>
+                        <h2>{{ file.item.title }}</h2>
+                        <button type="button" class="text-button case-preview__open" (click)="openCase(file.no)">
+                            Open case <span aria-hidden="true">↓</span>
+                        </button>
                     </div>
-                </div>
+                </article>
+            }
+        </aside>
+    </div>
+
+    <div class="notice" *ngIf="!loading && !loadError && !groups.length">
+        <p *ngIf="activeTag; else noCases">Nothing is filed under <strong>{{ activeTag }}</strong>. <button type="button" class="text-button" (click)="setTagFilter(null)">Show all subjects</button></p>
+        <ng-template #noCases><p>No case files have been published yet.</p></ng-template>
+    </div>
+
+    <div class="lightbox"
+         *ngIf="lightboxIndex !== null"
+         #lightboxDialog
+         role="dialog"
+         aria-modal="true"
+         tabindex="-1"
+         [attr.aria-label]="'Enlarged image: ' + lightboxCase?.item?.title"
+         (click)="onLightboxBackdrop($event)">
+        <button type="button" class="lightbox__close" (click)="closeLightbox()" aria-label="Close image">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <figure class="lightbox__stage">
+            <div class="lightbox__media">
+                <img [src]="lightboxCase?.item?.image" [alt]="lightboxCase?.item?.title">
+                <button type="button" class="lightbox__nav lightbox__nav--prev" *ngIf="visibleCases.length > 1" (click)="prevLightbox()" aria-label="Previous image">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M15 5l-8 7 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button type="button" class="lightbox__nav lightbox__nav--next" *ngIf="visibleCases.length > 1" (click)="nextLightbox()" aria-label="Next image">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
             </div>
-        </li>
-    </ul>
+            <figcaption>{{ lightboxCase?.item?.title }}</figcaption>
+        </figure>
+    </div>
 </div>

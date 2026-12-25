@@ -2,22 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Louison - Portfolio</title>
+  <title>Louison Savarese</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Portfolio of Louison Savarese — computer science and cybersecurity student at Indiana University, currently studying urban geography at the Sorbonne.">
+  <!-- Title, description, canonical and og:title/description/url are set per route by SeoTitleStrategy. -->
   <meta name="author" content="Louison Savarese">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Louison Savarese">
-  <meta property="og:title" content="Louison Savarese — Portfolio">
-  <meta property="og:description" content="Portfolio, resume, and contact details for Louison Savarese.">
-  <meta property="og:url" content="https://lou.blue/">
-  <meta property="og:image" content="https://lou.blue/lou-profile.jpg">
+  <meta property="og:image" content="https://lou.blue/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portrait of Louison Savarese beside the name and lou.blue">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="crest.svg">
   <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://lou.blue/#website",
+          "url": "https://lou.blue/",
+          "name": "Louison Savarese",
+          "alternateName": "lou.blue",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://lou.blue/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://lou.blue/#person",
+          "name": "Louison Savarese",
+          "url": "https://lou.blue/",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Indiana University Bloomington" },
+          "knowsAbout": ["Computer science", "Cybersecurity", "Web development"],
+          "sameAs": [
+            "https://github.com/protocedvill",
+            "https://www.linkedin.com/in/louison-savarese/"
+          ]
+        }
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {
@@ -26,12 +56,9 @@
           ? stored
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
-
-        var palettes = ['prussian', 'blueprint', 'delft', 'peacock'];
-        var storedPalette = localStorage.getItem('palette');
-        if (palettes.indexOf(storedPalette) !== -1) {
-          document.documentElement.setAttribute('data-palette', storedPalette);
-        }
+        // The colour-palette picker is gone; clear what it stored so the
+        // privacy page's list of stored preferences stays true.
+        localStorage.removeItem('palette');
       } catch (e) {}
     })();
   </script>

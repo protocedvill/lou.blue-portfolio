@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "/var/webbuild",
+            "outputPath": "dist/portfolio",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -28,8 +28,11 @@
               }
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "node_modules/@fontsource/playfair-display/latin.css",
+              "node_modules/@fontsource/eb-garamond/latin-400.css",
+              "node_modules/@fontsource/eb-garamond/latin-400-italic.css",
+              "node_modules/@fontsource/eb-garamond/latin-500.css",
+              "node_modules/@fontsource-variable/source-serif-4/opsz.css",
+              "node_modules/@fontsource-variable/source-serif-4/opsz-italic.css",
               "src/styles.css"
             ],
             "scripts": [],
@@ -58,7 +61,14 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "outputPath": "dist/portfolio-dev",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

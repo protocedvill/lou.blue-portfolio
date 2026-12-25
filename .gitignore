@@ -43,3 +43,9 @@ Thumbs.db
 
 # Local agent config
 .claude/
+
+# Local ticket list
+/TICKETS.md
+
+# Python
+__pycache__/

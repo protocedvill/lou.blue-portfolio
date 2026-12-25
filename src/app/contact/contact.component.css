@@ -1,59 +1,28 @@
-.correspondence-list {
-    list-style: none;
-    margin: var(--space-3) auto 0;
-    padding: 0;
-    max-width: 40rem;
-    border: 1px solid var(--trim);
-    background: var(--parchment-card);
-    box-shadow: var(--shadow-soft);
+.contact {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 52rem;
+    padding-block: var(--space-5);
 }
 
-.correspondence-item + .correspondence-item {
-    border-top: 1px dashed var(--trim);
+.contact__title {
+    font-size: clamp(3rem, 6vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
 }
 
-.correspondence-link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    text-decoration: none;
-    transition: background-color var(--transition-standard);
+.contact__lede {
+    color: var(--ink);
 }
 
-.correspondence-link:hover {
-    background-color: var(--parchment);
+/* The address is the page's one action, so it gets the size of a headline. */
+.contact__email {
+    font-size: clamp(1.6rem, 4.5vw, 2.75rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
-.correspondence-medallion {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 1px solid var(--trim);
-    background: var(--parchment);
-    transition: border-color var(--transition-standard);
-}
-
-.correspondence-link:hover .correspondence-medallion {
-    border-color: var(--accent);
-}
-
-.correspondence-medallion img {
-    width: 1.4rem;
-    height: 1.4rem;
-    object-fit: contain;
-}
-
-.correspondence-label {
-    font-size: var(--step-1);
+.contact__elsewhere {
+    font-size: 1.3rem;
     color: var(--ink-soft);
-    transition: color var(--transition-standard);
-}
-
-.correspondence-link:hover .correspondence-label {
-    color: var(--accent);
 }

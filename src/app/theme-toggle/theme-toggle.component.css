@@ -1,25 +1,21 @@
-:host {
-    display: flex;
-}
-
-/* Condensed into the masthead settings cluster: the cluster owns the frame, so
-   the control is a bare glyph and hover tints the cell instead of the border. */
 .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.2rem;
-    background: transparent;
+    min-height: 2.75rem;
+    padding: 0;
+    background: none;
     border: none;
-    padding: 0.3rem 0.6rem;
-    color: var(--ink);
+    font-size: 1rem;
+    color: var(--accent);
     cursor: pointer;
-    font: inherit;
-    line-height: 1;
-    transition: background-color var(--transition-standard), color var(--transition-standard);
 }
 
 .theme-toggle:hover {
-    background: var(--parchment);
-    color: var(--accent);
+    color: var(--ink);
+}
+
+/* Pressed reads as the current state, like the active nav item. */
+.theme-toggle[aria-pressed="true"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
 }

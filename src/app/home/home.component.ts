@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RevealOnScrollDirective } from '../shared/reveal-on-scroll.directive';
+import { DailyReverslComponent } from '../reversl/daily-reversl.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RevealOnScrollDirective, RouterLink],
+  imports: [RouterLink, DailyReverslComponent],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrls: ['./home.component.css', './home-opening.css', './home-motion.css']
 })
 export class HomeComponent {
 

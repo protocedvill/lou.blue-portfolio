@@ -1,47 +1,118 @@
-<div class="container">
-    <div class="row">
-        <section class="col-lg certificate-frame paper-collage gilt-shimmer m-1 text-center" aria-labelledby="about-heading">
-            <div class="row">
-                <h2 class="pt-4" id="about-heading">About Me</h2>
+<div class="story">
+    <section class="scene scene--opening" aria-labelledby="home-title">
+        <div class="scene__stage">
+            <!-- Dinkum, La Sorbonne.JPG, CC0 1.0. Source: https://commons.wikimedia.org/wiki/File:La_Sorbonne.JPG -->
+            <picture class="scene__plate opening__backdrop">
+                <source media="(max-width: 700px)" srcset="/home-scenes/sorbonne-mobile.webp">
+                <img src="/home-scenes/sorbonne.webp" alt="" width="2640" height="1980" fetchpriority="high">
+            </picture>
+            <h1 class="opening__title" id="home-title">Louison<br>Savarese</h1>
+            <img class="opening__portrait" src="/home-scenes/portrait.webp" alt="" width="943" height="1264" fetchpriority="high">
+        </div>
+        <div class="page scene__content opening__content">
+            <div>
+                <p class="opening__lede">I study computer science at Indiana University, specialising in systems. I spent autumn 2026 at the Sorbonne, taking urban geography in French.</p>
+                <a class="scene__link" routerLink="/portfolio">View all case files <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="row pb-4">
-                <div class="col-4 ornament-tape">
-                    <img src="/lou-profile.jpg" class="framed-photo float-end" alt="Louison Savarese">
-                </div>
-                <div class="col-8 text-start measure">
-                    <p class="lead">Hi, I'm Louison Savarese.</p>
-                    <p>I'm currently studying abroad in Paris through IES Abroad, taking courses in urban geography and planning at the Sorbonne — all in French. Back home, I'm studying Computer Science with a specialization in Systems at Indiana University, along with minors in Cybersecurity Informatics and Mathematics and a certificate in Global French and Francophone Studies.</p>
-                        <p>I work for the Luddy School of Informatics, Computing, and Engineering, building websites and application workflows for their study <a href="https://luddy.indiana.edu/student-life/educational-experiences.html">abroad programs</a>, and I help organize the <a href="https://luddy.indiana.edu/student-life/hackathon.html">Luddy Hackathon</a>. I'm also involved in Indiana University Student Government Congress, currently serving as Recorder of Congress.</p>
-                        <p>I volunteer with <a href="https://serveit.luddy.indiana.edu/">The Laurie Burns McRobbie Serve-IT Clinic</a>, where I'm now part of the cybersecurity team securing client sites and auditing their security practices.</p>
-                        <p>The rest of the work is in my <a routerLink="/portfolio">Portfolio</a>.</p>
-                </div>
+            <a class="opening__scroll" href="#case-files" aria-label="Scroll to selected case files">
+                <span class="opening__chevron" aria-hidden="true"></span>
+            </a>
+        </div>
+    </section>
 
-            </div>
-        </section>
+    <nav class="page scene-index" id="case-files" aria-labelledby="scene-index-title">
+        <h2 id="scene-index-title">Selected case files</h2>
+        <ul>
+            <li><a href="#e-bike">E-bike conversion <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#ghana-workshop">Teaching in Ghana <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#serve-it">Serve-IT security <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#honeypot">honeypot <span aria-hidden="true">↓</span></a></li>
+        </ul>
+    </nav>
 
-        <section class="col-lg certificate-frame gilt-shimmer m-1 text-center" aria-labelledby="colophon-heading">
-            <h2 class="pt-4" id="colophon-heading">Colophon</h2>
-            <hr class="rule--ornamental">
-            <div class="ornament-stamp reveal-pop mx-auto" appRevealOnScroll>
-                <span class="ornament-stamp__inner eyebrow">Filed 2026</span>
+    <section class="scene scene--bike" id="e-bike" aria-labelledby="bike-title">
+        <div class="scene__stage">
+            <img class="scene__plate" src="/home-scenes/e-bike.webp" alt="The converted e-bike" width="1800" height="1350" loading="lazy">
+        </div>
+        <div class="page scene__content">
+            <div class="scene__copy">
+                <p class="scene__meta">Case 1, 2025</p>
+                <h2 class="scene__title" id="bike-title">Converting a bicycle to 1000 watts</h2>
+                <p class="scene__dek">A hub motor and a 48V pack, with the controller soldered to match the battery&rsquo;s 54.6V ceiling before anything was switched on.</p>
+                <a class="scene__link" routerLink="/portfolio" aria-labelledby="bike-link bike-title"><span id="bike-link">Read the case file</span> <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="row pt-4">
-                <div class="col-md-9 mx-auto certificate-frame paper-collage">
-                    <hr class="rule--dashed">
-                    <ul class="text-start measure">
-                        <li>Created in the <a href="https://angular.dev/overview">Angular Web Framework</a>.
-                            <ul>
-                                <li>Styling partially done with <a href="https://getbootstrap.com/">Bootstrap</a>.</li>
-                            </ul>
-                        </li>
-                        <li>Hosted on <a href="https://www.ovhcloud.com/">OVH</a>.</li>
-                        <li>SSL Encryption Certificate provided by <a href="https://letsencrypt.org/">Let's Encrypt</a>.</li>
-                        <li>Also running a honeypot on port 8000, fingerprinting LLM/agentic crawlers that come snooping.</li>
-                        <li>Built <a href="https://cadennapp.ing">cadennapp.ing</a>, an Indianapolis-based scavenger hunt / ARG.</li>
-                    </ul>
-                    <hr class="rule--dashed">
+        </div>
+    </section>
+
+    <section class="scene scene--workshop" id="ghana-workshop" aria-labelledby="workshop-title">
+        <div class="scene__stage">
+            <img class="scene__plate" src="/home-scenes/ghana-workshop.webp" alt="A workshop in Ghana" width="1800" height="1800" loading="lazy">
+        </div>
+        <div class="page scene__content">
+            <div class="scene__copy">
+                <p class="scene__meta">Case 3, May 2024</p>
+                <h2 class="scene__title" id="workshop-title">Teaching Arduino and Scratch in Ghana</h2>
+                <p class="scene__dek">Workshops for more than 90 students, from city schools to rural ones with no computers.</p>
+                <a class="scene__link" routerLink="/portfolio" aria-labelledby="workshop-link workshop-title"><span id="workshop-link">Read the case file</span> <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="scene scene--security" id="serve-it" aria-labelledby="security-title">
+        <div class="scene__stage">
+            <img class="scene__plate" src="/home-scenes/security-team.webp" alt="The Serve-IT security team" width="2000" height="1122" loading="lazy">
+        </div>
+        <div class="page scene__content">
+            <div class="scene__copy">
+                <p class="scene__meta">Case 4, since January 2026</p>
+                <h2 class="scene__title" id="security-title">Securing nonprofit websites</h2>
+                <p class="scene__dek">Weekly checks of backups, logs, plugins and certificates for the Serve-IT Clinic&rsquo;s clients.</p>
+                <a class="scene__link" routerLink="/portfolio" aria-labelledby="security-link security-title"><span id="security-link">Read the case file</span> <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="scene scene--honeypot" id="honeypot" aria-labelledby="lead-title">
+        <div class="scene__stage">
+            <figure class="scene__evidence">
+                <img src="/honeypot-decoy.jpg" alt="The honeypot’s decoy storefront" width="2880" height="1800" loading="lazy">
+                <figcaption class="visually-hidden">The decoy storefront, as a crawler sees it.</figcaption>
+            </figure>
+        </div>
+        <div class="page scene__content">
+            <div class="scene__copy">
+                <p class="scene__meta">Case 2, filed January 2026</p>
+                <h2 class="scene__title" id="lead-title">honeypot</h2>
+                <p class="scene__dek">A fake student-marketplace startup that serves prompt-injection payloads to AI crawlers, with signed canary tokens that prove when a model acts on them.</p>
+                <p class="scene__body">In a sandboxed trial it talked DeepSeek V4 Flash into decrypting a token and running a binary the honeypot had compiled for it. The binary only reports the machine&rsquo;s name, user and environment back to the project&rsquo;s own server.</p>
+                <div class="scene__links">
+                    <a class="scene__link" routerLink="/portfolio">Read the case file <span aria-hidden="true">↗</span></a>
+                    <a class="scene__link" href="/poc-evidence.html">See the DeepSeek evidence</a>
                 </div>
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
+</div>
+
+<div class="page">
+    <section class="section biography" aria-labelledby="biography-title">
+        <h2 id="biography-title">About me</h2>
+        <p>At Indiana I minor in cybersecurity and mathematics. I build websites and application workflows for Luddy&rsquo;s <a href="https://luddy.indiana.edu/student-life/educational-experiences.html">study-abroad programs</a>, help run the <a href="https://luddy.indiana.edu/student-life/hackathon.html">Luddy Hackathon</a>, work on the security team at the <a href="https://serveit.luddy.indiana.edu/">Serve-IT Clinic</a>, and keep the official record of <span class="smallcaps">IUSG</span> Congress as its Recorder.</p>
+    </section>
+
+    <section class="section archive" aria-labelledby="cases-title">
+        <h2 id="cases-title">From the case files</h2>
+        <ul class="leaders">
+            <li><a class="leaders__row" routerLink="/portfolio"><span>Recorder of Congress, <span class="smallcaps">IUSG</span></span><span class="leaders__value">since April 2026</span></a></li>
+            <li><a class="leaders__row" routerLink="/portfolio"><span>chef-human, a local coding agent</span><span class="leaders__value">2026</span></a></li>
+            <li><a class="leaders__row" routerLink="/portfolio"><span>cadennapp.ing, a scavenger hunt across Indianapolis</span><span class="leaders__value">2026</span></a></li>
+            <li><a class="leaders__row" routerLink="/portfolio"><span>Cyber Sentinel Challenge, 92nd percentile</span><span class="leaders__value">2024 and 2025</span></a></li>
+            <li><a class="leaders__row" routerLink="/portfolio"><span>Chair of Oversight and Finance, <span class="smallcaps">IUSG</span></span><span class="leaders__value">2024 to 2026</span></a></li>
+        </ul>
+        <p><a routerLink="/portfolio">All the case files</a></p>
+    </section>
+
+    <section class="section" aria-label="Today's Reversl">
+        <app-daily-reversl></app-daily-reversl>
+    </section>
 </div>

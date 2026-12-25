@@ -1,0 +1,43 @@
+<div class="reversl">
+    <div class="reversl__intro">
+        <h2 class="reversl__title">Today&rsquo;s Reversl</h2>
+        <p>Wordle, backwards. You know the answer and the colours each guess earned. Find a word that earns each row&rsquo;s colours.</p>
+        <p class="meta" *ngIf="puzzle">Puzzle {{ puzzle.number }}. A new one at midnight, Paris time.</p>
+        <p><a href="/reversl/">Make your own puzzle</a></p>
+    </div>
+
+    <div class="reversl__board" *ngIf="puzzle; else waiting">
+        <form class="reversl__row" *ngFor="let row of rows; let i = index" (submit)="$event.preventDefault(); check(row)">
+            <div class="reversl__tiles" aria-hidden="true">
+                <span *ngFor="let color of row.pattern; let j = index" class="tile" [ngClass]="'tile--' + color">{{ letter(row, j) }}</span>
+            </div>
+            <label class="reversl__field">
+                <span class="meta">Guess {{ i + 1 }}<span class="visually-hidden">, colours {{ describe(row.pattern) }}</span></span>
+                <input type="text"
+                       [value]="row.value"
+                       (input)="onInput(row, $event)"
+                       [readOnly]="row.solved"
+                       maxlength="5"
+                       autocomplete="off"
+                       autocapitalize="characters"
+                       spellcheck="false"
+                       [attr.aria-describedby]="'reversl-message-' + i">
+            </label>
+            <button type="submit" class="reversl__check" [disabled]="row.solved">Check</button>
+            <p class="reversl__message" [id]="'reversl-message-' + i" aria-live="polite">{{ row.message }}</p>
+        </form>
+
+        <div class="reversl__row reversl__row--answer">
+            <div class="reversl__tiles" aria-hidden="true">
+                <span *ngFor="let ch of puzzle.solution.split('')" class="tile tile--green">{{ ch }}</span>
+            </div>
+            <span class="meta">The answer<span class="visually-hidden">: {{ puzzle.solution }}</span></span>
+        </div>
+
+        <p class="reversl__done" role="status">{{ solved ? 'Solved. A new puzzle tomorrow.' : '' }}</p>
+    </div>
+
+    <ng-template #waiting>
+        <p class="reversl__board meta" *ngIf="loadError">Today&rsquo;s puzzle couldn&rsquo;t be loaded. <a href="/reversl/">Play the full game</a> instead.</p>
+    </ng-template>
+</div>

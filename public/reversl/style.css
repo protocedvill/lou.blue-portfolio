@@ -4,8 +4,8 @@
   --border: #3a3a3c;
   --text: #f8f8f8;
   --muted: #9a9a9c;
-  --green: #538d4e;
-  --yellow: #b59f3b;
+  --green: #4a7f45;
+  --yellow: #857320;
   --gray: #3a3a3c;
   --green-letter: #6aaa64;
 }
@@ -89,7 +89,6 @@ section h2 {
 }
 
 .word-input:focus {
-  outline: none;
   border-color: var(--green-letter);
 }
 
@@ -104,7 +103,7 @@ button {
   padding: 10px 18px;
   border: none;
   border-radius: 6px;
-  background: var(--green-letter);
+  background: var(--green);
   color: #fff;
   cursor: pointer;
   font-weight: 600;
@@ -168,7 +167,6 @@ button:hover {
 }
 
 .cell:focus {
-  outline: none;
   border-color: var(--green-letter);
 }
 
@@ -250,7 +248,7 @@ button:hover {
 
 .key.green { background: var(--green); color: #fff; }
 .key.yellow { background: var(--yellow); color: #fff; }
-.key.gray { background: var(--gray); color: var(--muted); }
+.key.gray { background: var(--gray); color: #b5b5b7; }
 
 .status {
   text-align: center;
@@ -299,4 +297,21 @@ footer {
   font-size: 0.8rem;
   padding: 16px;
   text-align: center;
+}
+
+a { color: var(--green-letter); }
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Five tiles and their gaps have to fit a 320px screen. */
+@media (max-width: 360px) {
+  .row { gap: 5px; }
+  .tile, .cell { width: 50px; height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row.failed, .cell.wiggle { animation: none; }
 }
